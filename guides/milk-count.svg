@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" viewBox="0 0 1200 675" width="1200" height="675" lang="ja">
+<title id="title">トレカの数え方</title><desc id="desc">同じ柄を4枚、別の柄を2枚、その他を9枚。合計は15枚です。</desc>
+<defs>
+<linearGradient id="paper" x2="100%" y2="100%"><stop stop-color="#f5f1ff"/><stop offset="1" stop-color="#ecf5ff"/></linearGradient>
+<linearGradient id="violet" x2="80%" y2="100%"><stop stop-color="#7051c7"/><stop offset="1" stop-color="#4e3aab"/></linearGradient>
+<linearGradient id="shine" x1="0" x2="1" y1="1" y2="0"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#fff" stop-opacity=".39"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+<path id="star" d="M0 -39 Q4 -6 32 0 Q4 5 0 39 Q-5 6 -32 0 Q-4 -5 0 -39Z"/>
+<g id="cardA">
+ <rect x="1" y="4" width="92" height="132" rx="9" fill="#362954" opacity=".16"/>
+ <rect width="92" height="132" rx="9" fill="#fff" stroke="#cfcae3" stroke-width="2"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="url(#violet)"/>
+ <path d="M6 116 C35 87 66 129 86 84 V126 H6Z" fill="#b8a4f3"/>
+ <path d="M6 15 Q44 46 86 22" stroke="#9e87ec" stroke-width="3" fill="none"/>
+ <use xlink:href="#star" transform="translate(42 66) scale(.9)" fill="#fff5b7"/>
+ <use xlink:href="#star" transform="translate(69 40) scale(.29)" fill="white"/>
+ <use xlink:href="#star" transform="translate(16 83) scale(.22)" fill="white"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="url(#shine)"/>
+</g>
+<g id="cardB">
+ <rect x="1" y="4" width="92" height="132" rx="9" fill="#362954" opacity=".16"/>
+ <rect width="92" height="132" rx="9" fill="#fff" stroke="#cfcae3" stroke-width="2"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="#ffcc67"/>
+ <circle cx="46" cy="66" r="36" fill="#ffb258"/>
+ <path d="M46 104 Q-2 62 22 44 Q32 34 46 48 Q60 34 70 44 Q94 62 46 104Z" fill="#f45c7d"/>
+ <path d="M25 55q4 -9 10 -7" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+ <use xlink:href="#star" transform="translate(65 28) scale(.37)" fill="#fff"/>
+ <use xlink:href="#star" transform="translate(20 101) scale(.25)" fill="white"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="url(#shine)"/>
+</g>
+<g id="cardC"><rect x="1" y="4" width="92" height="132" rx="9" fill="#362954" opacity=".16"/><rect width="92" height="132" rx="9" fill="white" stroke="#d4cee4" stroke-width="2"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="currentColor"/>
+ <path d="M10 72 Q40 31 83 53 Q66 94 10 72Z" fill="none" stroke="#fff" stroke-width="4"/>
+ <circle cx="45" cy="63" r="18" fill="#fff"/>
+ <use xlink:href="#star" transform="translate(70 24) scale(.28)" fill="#fff"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="url(#shine)"/>
+</g>
+</defs>
+<rect width="1200" height="675" rx="38" fill="url(#paper)"/>
+<g fill="#26213a" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-weight="700" text-anchor="middle">
+<text x="600" y="92" font-size="60">トレカは合計<tspan font-size="82" fill="#5138b0" font-family="Arial,sans-serif" font-weight="800"> 15 </tspan>枚</text>
+<g fill="white"><rect x="36" y="138" width="342" height="500" rx="24"/><rect x="429" y="138" width="342" height="500" rx="24"/><rect x="822" y="138" width="342" height="500" rx="24"/></g>
+<g font-size="48"><text x="207" y="206">同じ柄</text><text x="600" y="206">別の柄</text><text x="993" y="206">その他</text></g>
+<g transform="translate(101 233)"><use xlink:href="#cardA"/><use xlink:href="#cardA" x="120"/><use xlink:href="#cardA" y="148"/><use xlink:href="#cardA" x="120" y="148"/></g>
+<g transform="translate(465 287) scale(1.32)"><use xlink:href="#cardB"/><use xlink:href="#cardB" x="112"/></g>
+<g transform="translate(880 230) scale(.68)">
+ <use xlink:href="#cardC" x="0" y="0" color="#73b3d1"/>
+ <use xlink:href="#cardC" x="120" y="0" color="#d790b0"/>
+ <use xlink:href="#cardC" x="240" y="0" color="#617fb4"/>
+ <use xlink:href="#cardC" x="0" y="148" color="#d88961"/>
+ <use xlink:href="#cardC" x="120" y="148" color="#6ac6af"/>
+ <use xlink:href="#cardC" x="240" y="148" color="#a68dd4"/>
+ <use xlink:href="#cardC" x="0" y="296" color="#ddb952"/>
+ <use xlink:href="#cardC" x="120" y="296" color="#6ca1a5"/>
+ <use xlink:href="#cardC" x="240" y="296" color="#a07fa0"/>
+</g>
+<g stroke-width="12" stroke-linecap="round" stroke="#6752bb"><path d="M376 385h54m-27 -27v54m366 -27h54m-27 -27v54"/></g>
+<g font-size="55"><text x="207" y="600"><tspan font-family="Arial,sans-serif" font-size="79" fill="#4e36a7">4</tspan> 枚</text><text x="600" y="600"><tspan font-family="Arial,sans-serif" font-size="79" fill="#4e36a7">2</tspan> 枚</text><text x="993" y="600"><tspan font-family="Arial,sans-serif" font-size="79" fill="#4e36a7">9</tspan> 枚</text></g>
+</g>
+</svg>

@@ -365,11 +365,11 @@ body{color:var(--deck);overflow-wrap:anywhere;font-family:-apple-system,BlinkMac
  <div class="idea-title"><div><p class="eyeline">M!LK GUIDE</p><h2 class="section-title">トレカを売る前に</h2></div>
  <a class="out" href="guides/milk-prices.html#shops">買取店舗・受付時間を見る<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
  <div class="idea-pair">
-  <a class="idea" href="guides/milk-prices.html#members"><img src="guides/milk-size.svg" alt="通常サイズと小サイズのトレカの比べ方" loading="lazy" width="1200" height="675">
-   <div><h3>この柄、いくらになる？</h3><p>5人の写真や特徴を見比べて、同じ柄の買取目安を確認しましょう。</p><span class="action">写真と買取目安を見る<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div></a>
+  <a class="idea" href="guides/milk-cards.html#finder"><img src="guides/milk-size.svg" alt="通常サイズと小サイズのトレカの比べ方" loading="lazy" width="1200" height="675">
+   <div><h3>この柄、どのトレカ？</h3><p>服の色やポーズで、3作品25柄を絞り込めます。</p><span class="action">25柄から探す<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div></a>
   <a class="idea" href="guides/milk-bulk.html"><img src="guides/milk-count.svg" alt="4枚と2枚と9枚で合計15枚の内訳" loading="lazy" width="1200" height="675">
    <div><h3>同じ柄をまとめて売りたい</h3><p>15枚のうち4枚が同じ柄なら？ 写真の並べ方とLINEでの伝え方を紹介します。</p><span class="action">まとめ売りのコツを見る<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></div></a>
- </div>
+ </div><a class="milk-guide-today" id="issue-link" href="guides/milk-cards.html#today" hidden><small></small><b></b></a>
 </div></section>
 <section class="section" id="stores">
   <div class="wrap">
@@ -390,8 +390,8 @@ body{color:var(--deck);overflow-wrap:anywhere;font-family:-apple-system,BlinkMac
         </div>
         <div class="body">
           <p class="kicker">TOKYO / SHIBUYA</p>
-          <h3>OshiVerse by PNCA 渋谷モディ店</h3>
-          <p class="brandline">VTuber・アニメ専門の推し活グッズブランド（2025年11月オープン）</p>
+          <h3>PNCA渋谷店<span class="old-title">（旧OshiVerse）</span></h3>
+          <p class="brandline">渋谷モディ4階。M!LKのトレカ買取と、VTuber・アニメの推し活グッズをお取り扱い。</p>
           <address>〒150-0041 東京都渋谷区神南1-21-3 渋谷モディ 4F</address>
           <dl class="meta">
             <dt>営業時間</dt><dd class="num">11:00〜20:00</dd>
@@ -541,10 +541,10 @@ body{color:var(--deck);overflow-wrap:anywhere;font-family:-apple-system,BlinkMac
       </div>
       <div class="sns-col">
         <h3>More</h3>
-        <p class="ja">OshiVerse・LINE</p>
+        <p class="ja">渋谷店・LINE</p>
         <ul>
-          <li><a href="https://www.instagram.com/oshiverse_pnca/" target="_blank" rel="noopener">OshiVerse Instagram <span>@oshiverse_pnca</span></a></li>
-          <li><a href="https://x.com/oshiverse_pnca" target="_blank" rel="noopener">OshiVerse X <span>@oshiverse_pnca</span></a></li>
+          <li><a href="https://www.instagram.com/oshiverse_pnca/" target="_blank" rel="noopener">PNCA渋谷店 Instagram <span>@oshiverse_pnca</span></a></li>
+          <li><a href="https://x.com/oshiverse_pnca" target="_blank" rel="noopener">PNCA渋谷店 X <span>@oshiverse_pnca</span></a></li>
           <li><a href="https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&amp;lp=rRKX9p&amp;liff_id=2009863602-TvfXMgIf" target="_blank" rel="noopener">LINE公式アカウント <span>友だち追加・店舗相談</span></a></li>
         </ul>
       </div>
@@ -594,5 +594,17 @@ body{color:var(--deck);overflow-wrap:anywhere;font-family:-apple-system,BlinkMac
 <script>
 document.addEventListener('keydown',e=>{const t=document.querySelector('.nav-toggle');if(e.key==='Escape' && t.getAttribute('aria-expanded')==='true'){t.click();t.focus()}});
 </script>
-
+<script>
+(() => {
+  const current=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const issues=[["2026-12-29","note-year-end","年末、渋谷と新大久保のどちらに持ち込める？"],["2026-12-30","note-two-visits","年内は写真で相談して、年が明けてから売ってもいい？"],["2026-12-31","note-album","アルバムに残したいカードがある。どう仕分ける？"],["2027-01-01","note-privacy","トレカの裏に番号がある。写真に写していいものは？"],["2027-01-02","note-keep-one","同じ柄を1枚ずつ手元に残すと、何枚売れる？"],["2027-01-03","note-shin-okubo","新大久保店へ行くとき、どの駅から近い？"],["2027-01-04","note-cd-number","『LOVE ENG!NE』のCDが残っている。どこを見ればいい？"],["2027-01-05","note-pink","佐野勇斗さんのピンクのトレカ、背景と服のどちらを見る？"],["2027-01-06","note-reflection","光が反射して白い線が写る。傷かどうか分からないときは？"],["2027-01-07","note-white-jacket","山中柔太朗さんの白いジャケット、リボンと手元で分けられる？"],["2027-01-08","note-prints","トレカと生写真が混ざったら、どう数える？"],["2027-01-09","note-holo","『LOVE ENG!NE』の光るカードは、CDに入っていたものと同じ？"],["2027-01-10","note-group-shot","集合トレカとソロトレカ、枚数の伝え方は？"],["2027-01-11","note-documents","本人確認書類や持ち物は、どのタイミングで聞く？"],["2027-01-12","note-sets","5人そろったトレカが2組。セットとバラはどう伝える？"],["2027-01-13","note-blue","塩﨑太智さんの青いトレカ、背景とジャケットのどこが違う？"],["2027-01-14","note-sleeve","スリーブや硬質ケースに入れたままでも写真相談できる？"],["2027-01-15","note-only-one","M!LKのトレカが1枚だけ。買取表のどこから相談する？"],["2027-01-16","note-gold","吉田仁人さんの「親指を立てたトレカ」が2枚。重複になる？"],["2027-01-17","note-groups","ほかのグループのトレカと一緒に売りたいときは？"],["2027-01-18","note-photo-grid","9枚を並べて撮ったとき、裏面と表面をどう対応させる？"],["2027-01-19","note-stand","アクスタとトレカを一緒に持ち込みたい。台座も数える？"],["2027-01-20","note-older-list","前に保存した買取表と、いまの目安が違うときは？"],["2027-01-21","note-reverse","裏面のデザインが同じなら、表が違っても同じ買取価格？"],["2027-01-22","note-train","遠征の帰りに売りたい。出発時刻が決まっているときは？"],["2027-01-23","note-unopened","未開封の袋に入っている。中身を出してから相談する？"],["2027-01-24","note-shibuya","渋谷モディのフロア案内でOshiVerseと出る。買取の場所は？"],["2027-01-25","note-red","曽野舜太さんの赤いトレカ、どの赤が目印？"],["2027-01-26","note-changed-quantity","LINEで相談したあとに交換が決まった。枚数をどう直す？"],["2027-01-27","note-ebidan","『Yes! 東京』の小サイズにM!LKのメンバーが写っていたら、M!LK盤？"],["2027-01-28","note-estimate","何十枚あるか数え切れない。最初の相談でどこまで伝える？"],["2027-01-29","note-corners","同じ柄が5枚、1枚だけ角が白い。どう撮り分ける？"],["2027-01-30","note-already-added","すでにLINEの友だち。買取表をもう一度見るには？"],["2027-01-31","note-checklist","持ち込む直前に、何を確認しておくといい？"]];
+  const last=issues.filter(v=>v[0]<=current).pop();
+  if(!last)return;
+  const a=document.getElementById('issue-link');
+  a.href='guides/milk-cards.html#'+last[1];
+  a.querySelector('small').textContent=last[0].replaceAll('-','.')+'　買取相談';
+  a.querySelector('b').textContent=last[2];
+  a.hidden=false;
+})();
+</script>
 </body></html>

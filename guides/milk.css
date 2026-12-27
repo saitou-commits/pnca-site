@@ -179,3 +179,47 @@ dialog .cta{margin:3px 0 7px}
 .shown .cardpic{flex:none}
 .shown .desc{flex:auto;height:auto}
 dialog:not([open]){display:none}
+
+/* Card links and shop contacts, shared by the guides. */
+html{scroll-padding-bottom:92px}
+:target.shown,:target.ask{outline:3px solid var(--purple);outline-offset:3px;scroll-margin-top:26px}
+.member{scroll-margin-top:98px}
+.single,.shop-contact{font-size:14px;line-height:1.5;display:flex;justify-content:center;align-items:center;gap:6px;min-height:44px;padding:10px 5px;border-radius:9px;text-decoration:none;font-weight:750;letter-spacing:0}
+.single{grid-column:1/-1;color:#005e37;border:1px solid #a2d6be;background:#edfbf4;width:100%;align-self:end}
+.single:hover{background:#ddf5e9}
+.single::after,.shop-contact::after{content:'→'}
+.shop-contact{background:var(--green);color:white;margin-top:10px}
+.shop-contact:hover{background:#004c2a}
+.shop p.holiday{background:#fff4db;margin:3px 0;padding:5px 9px;color:#643b08;border-radius:5px}
+.shop p.holiday b{color:inherit}
+#copies-entry{margin:0 0 12px;position:relative}
+#copies-entry label{display:block;font-size:14px;font-weight:750}
+#copies-entry input{max-width:280px}
+#copies-hint{font-size:14px;color:#932919;font-weight:700;margin-top:4px}
+#date-hint.info{color:#68470b}
+#repeat:disabled{background:#f5f4f7}
+.ln-page .ln-help summary{padding:8px 0;font-size:13px}
+@media(max-width:720px) {
+  .member{scroll-margin-top:106px}
+  .members .shown{gap:0;padding:12px;align-items:stretch}
+  .members .shown .desc{display:contents}
+  .members .shown .price{order:-1;text-align:center;font-size:25px;padding:0;margin:0 0 9px;color:#322766}
+  .members .shown .cardpic{margin-bottom:11px}
+  .members .shown .feature{margin:0 0 10px}
+  .members .single{margin-top:auto}
+  .members .pair .note{margin-top:0}
+  .members .tabs{margin-bottom:15px}
+  .members .member h3{font-size:16px}
+  .members .duo{margin-top:9px}
+  .members .ask{min-height:68px}
+}
+@media(max-width:360px){
+ .member{scroll-margin-top:99px}
+ .members .shown{padding:9px}
+ .members .single{font-size:13px;gap:4px}
+ .members .shown .desc b{font-size:14px}
+ .shop-contact{font-size:14px}
+ .single::after{display:none}
+ .shop .links{gap:10px;flex-wrap:wrap}
+ .shop .links a{font-size:13px}
+}

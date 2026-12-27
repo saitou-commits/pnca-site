@@ -42,6 +42,15 @@
   ]
 }
 </script>
+<style>
+.milk-notice{color:#fff;background:#252134}
+.milk-notice .wrap{display:flex;justify-content:center;gap:clamp(24px,5vw,66px);align-items:center}
+.milk-notice a{display:flex;align-items:center;gap:6px;min-height:46px;color:#fff;font-size:15px;line-height:1.55;font-weight:700;text-decoration:none}
+.milk-notice b{font:900 italic 1.24em Arial,sans-serif;letter-spacing:-.07em}
+.milk-notice a:hover{text-decoration:underline}
+.milk-notice a span{color:#deeba5}
+@media(max-width:600px){.milk-notice .wrap{gap:12px;padding:0 8px}.milk-notice a{font-size:clamp(11px,3.4vw,14px);gap:4px}}
+</style>
 </head>
 <body>
 
@@ -66,6 +75,7 @@
   </div>
   <div class="nav-drawer" id="drawer" data-open="false">
     <ul class="wrap">
+      <li><a href="guides/milk-prices.html">M!LKのトレカ買取</a></li>
       <li><a href="#about">ABOUT<span class="sr-only"> 会社について</span></a></li>
       <li><a href="#service">SERVICE</a></li>
       <li><a href="#stores">STORES</a></li>
@@ -82,6 +92,10 @@
 <div class="side-mark right" aria-hidden="true">OSHIKATSU</div>
 
 <main id="main">
+<nav class="milk-notice" aria-label="M!LK店頭買取"><div class="wrap">
+ <a href="guides/milk-prices.html"><b>M!LK</b> トレカの買取価格 <span>→</span></a>
+ <a href="guides/milk-bulk.html">まとめ売りの相談 <span>→</span></a>
+</div></nav>
 
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
@@ -193,7 +207,7 @@
             <dt>営業時間</dt><dd class="num">11:00〜18:30</dd>
             <dt>定休日</dt><dd>毎月InstagramとXのカレンダーでお知らせ</dd>
           </dl>
-          <div class="links"><a class="chip" href="https://www.instagram.com/pnca.tokyo/" target="_blank" rel="noopener">Instagram</a><a class="chip" href="https://www.tiktok.com/@pancha.tokyo" target="_blank" rel="noopener">TikTok</a></div>
+          <div class="links"><a class="chip" href="guides/milk-prices.html#shin-okubo">M!LK買取</a><a class="chip" href="https://www.instagram.com/pnca.tokyo/" target="_blank" rel="noopener">Instagram</a><a class="chip" href="https://www.tiktok.com/@pancha.tokyo" target="_blank" rel="noopener">TikTok</a></div>
         </div>
       </article>
 
@@ -247,7 +261,7 @@
             <dt>営業時間</dt><dd class="num">11:00〜20:00</dd>
             <dt>定休日</dt><dd>渋谷モディの休館日に準じます</dd>
           </dl>
-          <div class="links"><a class="chip" href="https://www.instagram.com/oshiverse_pnca/" target="_blank" rel="noopener">Instagram</a><a class="chip" href="https://x.com/oshiverse_pnca" target="_blank" rel="noopener">X</a></div>
+          <div class="links"><a class="chip" href="guides/milk-prices.html#shibuya-modi">M!LK買取</a><a class="chip" href="https://www.instagram.com/oshiverse_pnca/" target="_blank" rel="noopener">Instagram</a><a class="chip" href="https://x.com/oshiverse_pnca" target="_blank" rel="noopener">X</a></div>
         </div>
       </article>
 
@@ -471,6 +485,7 @@
           <li><a href="#about">会社について</a></li>
           <li><a href="#service">事業内容</a></li>
           <li><a href="#stores">店舗一覧</a></li>
+          <li><a href="guides/milk-prices.html">M!LKのトレカ買取価格</a></li>
           <li><a href="#products">主な商品</a></li>
           <li><a href="/oshimamori/">推し守・推し活診断</a></li>
           <li><a href="works.html">お取り組み実績</a></li>

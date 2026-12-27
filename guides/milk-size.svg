@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="title desc" viewBox="0 0 1200 675" width="1200" height="675" lang="ja">
+<title id="title">大小のトレカの撮り方</title><desc id="desc">通常サイズと小サイズのトレカを少し離し、下の辺をそろえて、一緒に撮影します。</desc>
+<defs>
+<linearGradient id="paper" x2="100%" y2="100%"><stop stop-color="#f5f1ff"/><stop offset="1" stop-color="#ecf5ff"/></linearGradient>
+<linearGradient id="violet" x2="80%" y2="100%"><stop stop-color="#7051c7"/><stop offset="1" stop-color="#4e3aab"/></linearGradient>
+<linearGradient id="shine" x1="0" x2="1" y1="1" y2="0"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#fff" stop-opacity=".39"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+<path id="star" d="M0 -39 Q4 -6 32 0 Q4 5 0 39 Q-5 6 -32 0 Q-4 -5 0 -39Z"/>
+<g id="cardA">
+ <rect x="1" y="4" width="92" height="132" rx="9" fill="#362954" opacity=".16"/>
+ <rect width="92" height="132" rx="9" fill="#fff" stroke="#cfcae3" stroke-width="2"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="url(#violet)"/>
+ <path d="M6 116 C35 87 66 129 86 84 V126 H6Z" fill="#b8a4f3"/>
+ <path d="M6 15 Q44 46 86 22" stroke="#9e87ec" stroke-width="3" fill="none"/>
+ <use xlink:href="#star" transform="translate(42 66) scale(.9)" fill="#fff5b7"/>
+ <use xlink:href="#star" transform="translate(69 40) scale(.29)" fill="white"/>
+ <use xlink:href="#star" transform="translate(16 83) scale(.22)" fill="white"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="url(#shine)"/>
+</g>
+<g id="cardB">
+ <rect x="1" y="4" width="92" height="132" rx="9" fill="#362954" opacity=".16"/>
+ <rect width="92" height="132" rx="9" fill="#fff" stroke="#cfcae3" stroke-width="2"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="#ffcc67"/>
+ <circle cx="46" cy="66" r="36" fill="#ffb258"/>
+ <path d="M46 104 Q-2 62 22 44 Q32 34 46 48 Q60 34 70 44 Q94 62 46 104Z" fill="#f45c7d"/>
+ <path d="M25 55q4 -9 10 -7" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+ <use xlink:href="#star" transform="translate(65 28) scale(.37)" fill="#fff"/>
+ <use xlink:href="#star" transform="translate(20 101) scale(.25)" fill="white"/>
+ <rect x="5" y="5" width="82" height="122" rx="5" fill="url(#shine)"/>
+</g>
+</defs>
+<rect width="1200" height="675" rx="38" fill="url(#paper)"/>
+<g fill="#26213a" font-family="'Hiragino Kaku Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-weight="700" text-anchor="middle">
+<rect x="42" y="40" width="1116" height="595" rx="32" fill="#fff"/>
+<path d="M85 122V85H122M1078 85h37v37M85 553v37h37M1078 590h37v-37" stroke="#9a8ada" stroke-width="8" fill="none" stroke-linecap="round"/>
+<use xlink:href="#cardA" transform="translate(208 74) scale(3)"/>
+<use xlink:href="#cardB" transform="translate(733 206) scale(2)"/>
+<g fill="#30264e" font-size="51">
+<text x="346" y="553">通常サイズ</text><text x="825" y="553">小サイズ</text></g>
+<path d="M134 475H1064" stroke="#513bb1" stroke-width="7" stroke-dasharray="16 12" stroke-linecap="round" fill="none"/>
+<path d="M592 268v165m-26 -25l26 30 26 -30" fill="none" stroke="#5945bd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M589 101 H1034 q20 0 20 20v54q0 18 -20 18H640l-45 41v-41h-6q-20 0 -20 -18v-54q0 -20 20 -20Z" fill="#5140aa"/>
+<text x="811" y="165" fill="#fff" font-size="48">下の辺をそろえる</text>
+</g>
+</svg>

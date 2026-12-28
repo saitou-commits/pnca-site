@@ -176,3 +176,44 @@
     result();form.hidden=false;
   }
 })();
+/* Display two shelf photos only when the corresponding pair of PNCA price links is available. */
+(()=>{
+ 'use strict';
+ const block=document.querySelector('body.pc-edition .pc-compare');
+ if(!block || block.querySelector('.pn-shelfshot'))return;
+ const byCode=code=>block.querySelector('.pc-prices a[href$="#card-'+code+'"]');
+ const cards=[byCode('L1-4'),byCode('L6-4')];
+ if(cards.some(card=>!card)||!cards[0].textContent.includes('花束')||!cards[1].textContent.includes('羽'))return;
+ const label=block.querySelector('.pc-over');
+ const saved=label&&label.textContent;
+ const pictures=[
+  ['milk-white-bouquet.svg','PNCAの売り場。中央の白シャツのトレカは、手前に小さな花の束が見えます。'],
+  ['milk-white-feather.svg','同じ売り場の中央の1枚。左手前に白い羽があり、上着には花柄があります。']
+ ];
+ let failed=false;
+ const slots=cards.map((link,i)=>{
+   const frame=document.createElement('span');
+   const img=document.createElement('img');
+   frame.className='pn-shelfshot';
+   img.alt=pictures[i][1];img.width=720;img.height=1280;img.decoding='async';
+   img.fetchPriority='high';
+   frame.append(img);
+   return {link,frame,img,text:link.querySelector('u'),initial:link.querySelector('u')?.textContent};
+ });
+ const restore=()=>{
+   failed=true;
+   for(const slot of slots){
+     slot.frame.remove();
+     if(slot.text)slot.text.textContent=slot.initial;
+   }
+   if(label)label.textContent=saved;
+ };
+ if(label)label.textContent='PNCAの売り場で撮影　/　各写真の中央の1枚';
+ slots.forEach(({link,frame,img,text},i)=>{
+    if(failed)return;
+    link.prepend(frame);
+    if(text)text.textContent='価格表で見る →';
+    img.addEventListener('error',restore,{once:true});
+    img.src=pictures[i][0];
+ });
+})();

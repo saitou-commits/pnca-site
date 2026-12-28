@@ -77,3 +77,5 @@ body[data-pnca] .pc-holiday b{font-size:13px;color:inherit}
 body[data-pnca] .pc-holiday[hidden]{display:none!important}
 body[data-pnca] .pc-holiday span{white-space:nowrap}
 @media(max-width:460px){body[data-pnca] .main .pc-holiday:not([hidden]){font-size:13px;padding:10px 11px;gap:3px 10px}body[data-pnca] .main .pc-holiday b{font-size:12px}}
+/* Two-column examples should not strand the last character of a label. */
+body.pc-edition .pc-prices a>span{text-wrap:balance;line-break:strict;word-break:auto-phrase}

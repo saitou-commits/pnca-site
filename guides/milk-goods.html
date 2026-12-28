@@ -287,10 +287,11 @@ for (let k of ['utm_source','utm_medium','utm_content','utm_campaign','arm','goa
  const allow={utm_source:/^(x|instagram)$/,utm_medium:/^(paid_social|organic_social)$/,utm_campaign:/^milk_shibuya_(buyback|visit)_01$/,utm_content:/^(?:[spcgvnb][0-9]{2}|ig1028|ig1005)$/i,arm:/^(direct|split|choice)$/,goal:/^(sell|buy|both|visit)$/};
  if(allow[k].test(x))context.set(k,x);
 }
-const cvLinks={"p01":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=U9fbKB&liff_id=2009863602-TvfXMgIf","p02":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=aFBXz0&liff_id=2009863602-TvfXMgIf","c01":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=LjqRlQ&liff_id=2009863602-TvfXMgIf","s07":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=Zb0D8e&liff_id=2009863602-TvfXMgIf"};
+const cvMap={"15":{"p01":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=U9fbKB&liff_id=2009863602-TvfXMgIf","p02":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=aFBXz0&liff_id=2009863602-TvfXMgIf","c01":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=LjqRlQ&liff_id=2009863602-TvfXMgIf","s07":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=Zb0D8e&liff_id=2009863602-TvfXMgIf"},"16":{"ig1028":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=A1lgqs&liff_id=2009863602-TvfXMgIf","s07":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=Ns8rLZ&liff_id=2009863602-TvfXMgIf"}};
 const cvId=(context.get('utm_content')||'').toLowerCase();
-const paidX=rno==='15'&&context.get('utm_campaign')==='milk_shibuya_buyback_01'&&Object.hasOwn(cvLinks,cvId);
-const join=paidX?cvLinks[cvId]:routes[rno]||'https://line.me/R/ti/p/%40259wztqd';
+const cvLinks=Object.hasOwn(cvMap,rno)?cvMap[rno]:{};
+const fromAd=context.get('utm_campaign')==='milk_shibuya_buyback_01'&&Object.hasOwn(cvLinks,cvId);
+const join=fromAd?cvLinks[cvId]:routes[rno]||'https://line.me/R/ti/p/%40259wztqd';
 
 const currency=v=>v.toLocaleString('ja-JP')+'<small>円</small>';
 function availability(id) {
@@ -339,7 +340,7 @@ function groupContact(){
  if(!picks.length){toast('品物を1つ以上選んでください。');return}
  let msg='M!LKの'+picks.join('・')+(lots?'（合計'+lots+'）':'')+'をPNCA'+stores[store][0]+'で売りたいです。買取の対象と受付時間を教えてください。';
  log('intent','','goods');
- box('グッズの買取対象を確認','<p>選んだ品物を入力済みのトークが開きます。内容を確認し、送信してください。</p><div class="itemhint">'+safe(stores[store][0]+'　'+picks.join('・')+'　'+lots)+'</div>'+(paidX?ext(join,'初めての方は友だち追加','line','add')+ext(talkURL(msg),'追加済みの方はトークへ','secondary','goods'):ext(talkURL(msg),'LINEで品物を確認する','line','goods')+ext(join,'初めての方は友だち追加','secondary','add'))+'<p class="fine">トレカ以外は種類や状態によりお受けできない場合があります。本人確認書類の画像は送らないでください。</p>');
+ box('グッズの買取対象を確認','<p>選んだ品物を入力済みのトークが開きます。内容を確認し、送信してください。</p><div class="itemhint">'+safe(stores[store][0]+'　'+picks.join('・')+'　'+lots)+'</div>'+(fromAd?ext(join,'初めての方は友だち追加','line','add')+ext(talkURL(msg),'追加済みの方はトークへ','secondary','goods'):ext(talkURL(msg),'LINEで品物を確認する','line','goods')+ext(join,'初めての方は友だち追加','secondary','add'))+'<p class="fine">トレカ以外は種類や状態によりお受けできない場合があります。本人確認書類の画像は送らないでください。</p>');
 }
 function demoBar(){
  if(!preview||CONFIG.clean)return '';
@@ -388,7 +389,7 @@ function log(action,id='',intent='',placement=''){
  let step=events[action],v={section:mode,entry:variant,topic:other?'goods':'cards',route:rno||'none',step,ad_id:code||'other'};
  if(['sell','buy','home','add','table','kit','request_sell','request_buy','shops','bring','goods','form','buyArea','site','privacy'].includes(intent)||/^(map|store)-[0-3]$/.test(intent))v.destination=intent;
  if(placement)v.placement=placement;
- if(paidX)v.line_route='x261228_'+cvId;
+ if(fromAd)v.line_route=(rno==='15'?'x261228_':'ig261228_')+cvId;
  if(mode!=='home')v.branch=['shibuya','okubo','osaka','hiroshima'][store];
  if(preview){(window.dataLayer=window.dataLayer||[]).push({event:'milk_flow',...v});return}
  const emit=()=>{
@@ -421,11 +422,11 @@ function nav(target,label,cls='',id=selected){
 const externalButton=(href,txt,cls,what)=>'<a class="'+cls+'" data-out="'+what+'" href="'+(preview?'#':safe(href))+'" rel="noreferrer noopener" target="_blank">'+txt+ico.up+'</a>';
 const stepTargets=['request_buy','request_sell','kit'];
 const ext=(href,txt,cls,what)=>{
- if(paidX&&stepTargets.includes(what))return '<button type="button" class="'+cls+'" data-line-step="'+what+'">'+txt+ico.dir+'</button>';
+ if(fromAd&&stepTargets.includes(what))return '<button type="button" class="'+cls+'" data-line-step="'+what+'">'+txt+ico.dir+'</button>';
  return externalButton(href,txt,cls,what);
 };
 function lineStep(which){
- if(!paidX||!stepTargets.includes(which))return;
+ if(!fromAd||!stepTargets.includes(which))return;
  const isKit=which==='kit',buy=which==='request_buy';
  const title=isKit?'持ち物リストを受け取る':buy?'欲しい柄を選ぶ':'売りたい柄を選ぶ';
  const next=isKit?'「M!LK 持ち物」をそのまま送信すると、リストが届きます。':buy?'希望のお店と絵柄を選べます。入荷や取り置きは確約されません。':'希望のお店と枚数を選べます。来店予約や査定額は確定しません。';

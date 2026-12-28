@@ -1,0 +1,79 @@
+name: PNCA K-pop shopping guides
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        description: Validate or release due guides
+        required: true
+        default: check
+        options: [check, publish]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnca-kpop.yml']
+  schedule:
+    # 07:41 and 17:41 Japan time. One issue per date, then a recovery check.
+    - cron: '41 22,8 * * *'
+permissions: {}
+concurrency:
+  group: pnca-kpop-guides
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'saitou-commits/pnca-site' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Validate every edition and render only due articles
+        id: publish
+        env:
+          MODE: ${{ inputs.operation || 'publish' }}
+        run: |
+          set -euo pipefail
+          python3 -B .github/pnca-kpop.py "$MODE"
+      - name: Commit only the validated public changes
+        if: steps.publish.outputs.files != '' && inputs.operation != 'check'
+        env:
+          FILES: ${{ steps.publish.outputs.files }}
+        run: |
+          set -euo pipefail
+          read -ra names <<< "$FILES"
+          git add -- "${names[@]}"
+          diff -u <(printf '%s\n' "${names[@]}" | LC_ALL=C sort) <(git diff --cached --name-only | LC_ALL=C sort)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "PNCA | K-pop guides $(TZ=Asia/Tokyo date +%F)"
+          git push origin HEAD:main
+      - name: Check the public pages against Git and recover missed builds
+        if: inputs.operation != 'check'
+        env:
+          FILES: ${{ steps.publish.outputs.files }}
+          VERIFY: ${{ steps.publish.outputs.verify }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          check_online() {
+            local f uri
+            for f in $VERIFY; do
+              case "$f" in
+                index.html) uri="/" ;;
+                kpop/index.html) uri="/kpop/" ;;
+                *) uri="/$f" ;;
+              esac
+              curl -fsS --max-time 15 --proto '=https' "https://pnca.co.jp$uri?edition=$(git rev-parse --short HEAD)" -o "$RUNNER_TEMP/PNCA" || return 1
+              cmp -s "$f" "$RUNNER_TEMP/PNCA" || { echo "Waiting for $uri"; return 1; }
+            done
+          }
+          if [ -z "$FILES" ] && check_online; then echo 'Verified existing edition'; exit 0; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for attempt in $(seq 1 24); do
+            sleep 15
+            if check_online; then echo 'Verified release at https://pnca.co.jp/kpop/'; exit 0; fi
+          done
+          exit 1

@@ -1,0 +1,66 @@
+/* PNCA photo guide • scoped to the guide pages */
+.pc-box,.pc-still,.pc-pair,.pc-dock,.pc-key,.pc-box *,.pc-pair *,.pc-dock *{box-sizing:border-box}
+[hidden]{display:none!important}html{scroll-padding-top:20px;scroll-padding-bottom:94px}
+body .pc-pair{display:flex;flex-flow:column;align-items:stretch;gap:3px;margin:15px 0 3px;max-width:450px;width:100%}
+body a.pc-add,body a.pc-chat,body .pc-pair>a{display:flex;align-items:center;justify-content:center;gap:.34em;letter-spacing:0;text-decoration:none;border:none;outline-offset:4px;box-shadow:none;line-height:1.45;padding:12px 9px;border-radius:11px;min-height:50px;font-weight:750;text-align:center;font-size:clamp(14px,1.3vw,16px);margin:0;color:white;background:#007744}
+body a.pc-add:after,body .pc-pair>a:after,body a.pc-chat:after{display:none}
+body a.pc-chat,body .pc-pair>a:nth-child(2){font-size:13px;min-height:42px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;background:transparent;padding:9px 4px;color:#21463c}
+body a.pc-add:hover,body .pc-pair>a:first-child:hover{background:#005b35;color:white}
+body a.pc-chat:hover,body .pc-pair>a:nth-child(2):hover{background:#eaf6f1;color:#124938}
+body .pc-box{margin:22px 0;padding:clamp(16px,2vw,26px);border-radius:14px;background:#f0f8f4;border:1px solid #d0e7d9;display:flex;align-items:center;gap:20px;text-align:left;color:#163e31;scroll-margin-top:22px}
+body .pc-main{min-width:0;flex:1}body .pc-main>strong{display:block;font-size:clamp(17px,2vw,21px);font-weight:800;line-height:1.5;letter-spacing:-.02em}
+body .pc-main>p,.pc-key p{font-size:14px;margin:7px 0 0;line-height:1.8;max-width:none;text-align:left}
+body .pc-main>p.pc-fine{font-size:12px;color:#49605a;margin-top:6px}
+body .pc-qr{display:flex;flex:0 0 130px;align-items:center;flex-direction:column;justify-content:center;gap:4px;padding:6px 5px;background:#fff;border-radius:9px}
+.pc-qr img{display:block;width:114px;height:114px;max-width:100%;image-rendering:pixelated;margin:auto}
+.pc-qr small{font-size:11px;font-weight:700}
+body .pc-key{border:0;border-top:1px solid #e2e0e8;border-radius:0;background:none;color:#403850;padding:0;margin:0;line-height:1.7}
+body .pc-key>summary{font-size:14px;cursor:pointer;padding:15px 2px;font-weight:730;display:list-item;color:#392959;list-style:revert}
+body .pc-key[open]{padding:0 0 16px}
+body .pc-key>summary:after{display:none}body .pc-key a{display:inline-block;color:#08623f;font-size:14px;margin-top:10px;font-weight:750;text-underline-offset:4px}
+body figure.pc-still{margin:0;width:100%;position:relative;background:none;color:#51565a;text-align:left;overflow:visible;padding:0;display:block}
+body .pc-still>div{border-radius:14px;margin:0;overflow:hidden;aspect-ratio:1.65;background:#efeff0}
+body .pc-still img{width:100%;height:100%;max-width:none;object-fit:cover;margin:0;display:block}
+body .pc-still figcaption{font-size:12px;line-height:1.55;color:#53565d;padding:0;margin:8px 0 0;text-align:left}
+body .pc-dock{display:flex;align-items:center;color:#142e21;background:rgba(255,255,255,.98);gap:6px;border-top:1px solid #d8e6df;box-shadow:0 0 20px #13202e12;position:fixed;z-index:50;bottom:0;left:0;right:0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));justify-content:center}
+body .pc-dock>a.pc-add{font-size:14px;padding:10px 9px;min-height:46px;flex:1;max-width:344px}
+body .pc-dock>a.pc-chat{font-size:12px;padding:6px 8px;min-height:44px}
+.pc-dock span{pointer-events:none}
+body .pc-dock>a.pc-chat span{display:none}
+body .pc-box a:focus-visible,body .pc-dock a:focus-visible,body .pc-pair a:focus-visible{outline:3px solid #6844c9;outline-offset:2px}
+@media(max-width:620px){body .pc-qr{display:none}body .pc-box{gap:0;padding:16px}body .pc-still figcaption{font-size:11px}body .pc-pair{max-width:none}}
+@media(max-width:385px){body .pc-dock{gap:3px;padding-inline:8px}body .pc-dock>a.pc-add{font-size:13px;letter-spacing:-.04em}body .pc-dock>a.pc-chat{font-size:11px;padding-inline:5px}body .pc-dock>a.pc-add span{display:none}}
+@media print{body .pc-dock,.pc-pair,body .pc-pair{display:none}body .pc-still{break-inside:avoid}}
+/* Align the two legacy guide layouts with the photo entry. */
+body[data-pnca] .frame .pc-box{max-width:850px;margin:22px auto;text-align:left}
+body[data-pnca] .frame #chart{width:calc(100% - 30px)}
+body[data-pnca] .frame .pc-more{font-size:14px;text-align:center;margin:8px 0;font-weight:720}
+body[data-pnca] .pc-more .pc-chat{display:inline-flex}
+body[data-pnca] a.ask{text-decoration:none;color:inherit;line-height:1.55}
+body[data-pnca] .pc-path{font-size:13px;max-width:540px}
+body[data-pnca] a.single>span,body[data-pnca] a.shop-contact>span{display:none}
+body[data-pnca] #local-count{display:block;border-radius:9px;background:#f1f8f4;color:#1d513b;font-size:15px;font-weight:700;line-height:1.75;padding:12px 16px;margin:15px 0 0}
+body[data-pnca] .frame.article .hero .pc-still{max-width:570px;margin:20px 0}
+body[data-pnca] .frame.article .hero .pc-still>div{aspect-ratio:1.95}
+body[data-pnca] .frame.article .pc-pair{max-width:500px}
+body[data-pnca] .frame.article .hero .pc-still img{max-width:none;width:100%;height:100%;object-fit:cover}
+body[data-pnca] .frame .pc-main a{max-width:100%}
+body[data-pnca] .frame .pc-box .pc-main p{margin:7px 0 0;line-height:1.75}
+body[data-pnca] .main .pc-still{max-width:670px;margin:16px auto}
+body[data-pnca] .main .pc-still>div{aspect-ratio:2.1}
+body[data-pnca] .main .pc-hand>div{aspect-ratio:1.77}
+body[data-pnca] .main .pc-box{margin:20px 0}
+body[data-pnca] .main .pc-key>summary{list-style:revert}
+body[data-pnca] .frame .hero .pc-box{padding:14px 18px;border:1px solid #fff8;background:#fffffff2;margin:15px 0}
+body[data-pnca] .frame .hero .pc-box .pc-main>strong{font-size:18px}
+body[data-pnca] .frame .hero .pc-box .pc-pair{margin:10px 0 0}
+body[data-pnca] .frame .hero .pc-main>p{font-size:14px}
+body[data-pnca] .frame .hero .pc-main>p.pc-fine{font-size:12px}
+body[data-pnca] .frame .hero .actions{flex-wrap:wrap;margin-top:15px;gap:6px 22px}
+body[data-pnca] .frame .hero .near{margin:0;font-weight:750;font-size:14px}
+body[data-pnca] .frame .hero .actions .near{min-height:38px}
+body[data-pnca] .frame #finder .cta{display:block}
+body[data-pnca] .frame #shops .shop a.shop-contact{display:flex}
+@media(max-width:610px){body[data-pnca] .main .pc-still>div{aspect-ratio:1.7}body[data-pnca] .frame .hero .actions{display:flex;flex-direction:row;justify-content:flex-start;gap:3px 15px}body[data-pnca] .frame .hero .near{font-size:13px}body[data-pnca] .frame .hero .pc-box{padding:14px}body[data-pnca] .frame #chart{margin:14px auto}body[data-pnca] .frame.article .hero .pc-still{margin:15px 0}body[data-pnca] .frame.article .hero .pc-still>div{aspect-ratio:1.72}}
+body[data-pnca] .frame.article .hero .pc-hand>div{aspect-ratio:1.38}body[data-pnca] .frame.article .hero .pc-cards>div{aspect-ratio:1.5}
+@media(max-width:610px){body[data-pnca] .frame .hero .actions .near{flex:1 1 110px;min-width:0;width:auto;text-align:left;max-width:50%;display:flex;justify-content:flex-start;align-items:center;line-height:1.4;padding:4px 0}body[data-pnca] .frame .hero .lede{font-size:14px}body[data-pnca] .main .pc-hand>div{aspect-ratio:1.57}}

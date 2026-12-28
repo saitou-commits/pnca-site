@@ -279,7 +279,7 @@ const stores=[
  ['広島PARCO店','広島PARCO 本館9F','広島県広島市中区本通10-1','10:00〜20:30','','','','館の営業日に準じます。']];
 const routesMap={'x_paid_social':'15','instagram_paid_social':'16','x_organic_social':'03','instagram_organic_social':'04'};
 const traffic=params.getAll('utm_source').length===1&&params.getAll('utm_medium').length===1?params.get('utm_source')+'_'+params.get('utm_medium'):'', rno=Object.hasOwn(routesMap,traffic)?routesMap[traffic]:'';
-const join=routes[rno]||'https://line.me/R/ti/p/%40259wztqd';
+
 const context=new URLSearchParams();
 for (let k of ['utm_source','utm_medium','utm_content','utm_campaign','arm','goal']) {
  const x=params.get(k);
@@ -287,6 +287,11 @@ for (let k of ['utm_source','utm_medium','utm_content','utm_campaign','arm','goa
  const allow={utm_source:/^(x|instagram)$/,utm_medium:/^(paid_social|organic_social)$/,utm_campaign:/^milk_shibuya_(buyback|visit)_01$/,utm_content:/^(?:[spcgvnb][0-9]{2}|ig1028|ig1005)$/i,arm:/^(direct|split|choice)$/,goal:/^(sell|buy|both|visit)$/};
  if(allow[k].test(x))context.set(k,x);
 }
+const cvLinks={"p01":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=U9fbKB&liff_id=2009863602-TvfXMgIf","p02":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=aFBXz0&liff_id=2009863602-TvfXMgIf","c01":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=LjqRlQ&liff_id=2009863602-TvfXMgIf","s07":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=Zb0D8e&liff_id=2009863602-TvfXMgIf"};
+const cvId=(context.get('utm_content')||'').toLowerCase();
+const paidX=rno==='15'&&context.get('utm_campaign')==='milk_shibuya_buyback_01'&&Object.hasOwn(cvLinks,cvId);
+const join=paidX?cvLinks[cvId]:routes[rno]||'https://line.me/R/ti/p/%40259wztqd';
+
 const currency=v=>v.toLocaleString('ja-JP')+'<small>円</small>';
 function availability(id) {
  const row=CONFIG.stock[store]?.[id];
@@ -334,7 +339,7 @@ function groupContact(){
  if(!picks.length){toast('品物を1つ以上選んでください。');return}
  let msg='M!LKの'+picks.join('・')+(lots?'（合計'+lots+'）':'')+'をPNCA'+stores[store][0]+'で売りたいです。買取の対象と受付時間を教えてください。';
  log('intent','','goods');
- box('グッズの買取対象を確認','<p>選んだ品物を入力済みのトークが開きます。内容を確認し、送信してください。</p><div class="itemhint">'+safe(stores[store][0]+'　'+picks.join('・')+'　'+lots)+'</div>'+ext(talkURL(msg),'LINEで品物を確認する','line','goods')+ext(join,'初めての方は友だち追加','secondary','add')+'<p class="fine">トレカ以外は種類や状態によりお受けできない場合があります。本人確認書類の画像は送らないでください。</p>');
+ box('グッズの買取対象を確認','<p>選んだ品物を入力済みのトークが開きます。内容を確認し、送信してください。</p><div class="itemhint">'+safe(stores[store][0]+'　'+picks.join('・')+'　'+lots)+'</div>'+(paidX?ext(join,'初めての方は友だち追加','line','add')+ext(talkURL(msg),'追加済みの方はトークへ','secondary','goods'):ext(talkURL(msg),'LINEで品物を確認する','line','goods')+ext(join,'初めての方は友だち追加','secondary','add'))+'<p class="fine">トレカ以外は種類や状態によりお受けできない場合があります。本人確認書類の画像は送らないでください。</p>');
 }
 function demoBar(){
  if(!preview||CONFIG.clean)return '';
@@ -383,6 +388,7 @@ function log(action,id='',intent='',placement=''){
  let step=events[action],v={section:mode,entry:variant,topic:other?'goods':'cards',route:rno||'none',step,ad_id:code||'other'};
  if(['sell','buy','home','add','table','kit','request_sell','request_buy','shops','bring','goods','form','buyArea','site','privacy'].includes(intent)||/^(map|store)-[0-3]$/.test(intent))v.destination=intent;
  if(placement)v.placement=placement;
+ if(paidX)v.line_route='x261228_'+cvId;
  if(mode!=='home')v.branch=['shibuya','okubo','osaka','hiroshima'][store];
  if(preview){(window.dataLayer=window.dataLayer||[]).push({event:'milk_flow',...v});return}
  const emit=()=>{
@@ -412,7 +418,23 @@ function replace(){
 function nav(target,label,cls='',id=selected){
  return '<a class="'+cls+'" href="'+safe(url(target,id))+'" data-nav="'+target+'">'+label+'</a>';
 }
-const ext=(href,txt,cls,what)=>'<a class="'+cls+'" data-out="'+what+'" href="'+(preview?'#':safe(href))+'" rel="noreferrer noopener" target="_blank">'+txt+ico.up+'</a>';
+const externalButton=(href,txt,cls,what)=>'<a class="'+cls+'" data-out="'+what+'" href="'+(preview?'#':safe(href))+'" rel="noreferrer noopener" target="_blank">'+txt+ico.up+'</a>';
+const stepTargets=['request_buy','request_sell','kit'];
+const ext=(href,txt,cls,what)=>{
+ if(paidX&&stepTargets.includes(what))return '<button type="button" class="'+cls+'" data-line-step="'+what+'">'+txt+ico.dir+'</button>';
+ return externalButton(href,txt,cls,what);
+};
+function lineStep(which){
+ if(!paidX||!stepTargets.includes(which))return;
+ const isKit=which==='kit',buy=which==='request_buy';
+ const title=isKit?'持ち物リストを受け取る':buy?'欲しい柄を選ぶ':'売りたい柄を選ぶ';
+ const next=isKit?'「M!LK 持ち物」をそのまま送信すると、リストが届きます。':buy?'希望のお店と絵柄を選べます。入荷や取り置きは確約されません。':'希望のお店と枚数を選べます。来店予約や査定額は確定しません。';
+ const target=isKit?talkURL('M!LK 持ち物'):forms[buy?'buy':'sell'];
+ const label=isKit?'持ち物のトークを開く':buy?'購入希望フォームを開く':'店頭買取フォームを開く';
+ box(title,'<div class="lineHead"><b>PNCA公式LINE</b>　PanchaPancha（@259wztqd）</div><div class="ctaSection"><h3>初めての方</h3><p>友だち追加後、この画面に戻って下のボタンから進めます。</p>'+externalButton(join,'LINEで友だち追加','line','add')+'</div><div class="ctaSection"><h3>友だち追加済みの方</h3><p>'+next+'</p>'+externalButton(target,label,'line',which)+'</div>'+(selected?'<button type="button" class="text prev" data-action="prev">絵柄に戻る</button>':''));
+ log('intent',selected,which);
+}
+
 function logoMark(){
  return '<span class="word"><img alt="PNCA" src="'+logo+'"></span>';
 }
@@ -567,6 +589,7 @@ document.addEventListener('click',async e=>{
  const el=e.target.closest('button,a');if(!el)return;
  const d=el.dataset;
  if(d.jump){jumpTo(d.jump);return}
+ if(d.lineStep){lineStep(d.lineStep);return}
  if(d.out){
   log('outbound',selected,d.out);
   if(preview){e.preventDefault();const msgs={add:'LINEの友だち追加',table:'「M!LK買取」を入力済みのLINEトーク',kit:'「M!LK 持ち物」を入力済みのLINEトーク',request_sell:'LINEの店頭買取希望フォーム',request_buy:'LINEの購入希望フォーム',goods:'品目を入力済みのLINEトーク'};toast('確認用　'+(msgs[d.out]||(d.out.startsWith('map-')?'店舗の地図':'外部サイト'))+'を開きます。実際の移動はしません。')}

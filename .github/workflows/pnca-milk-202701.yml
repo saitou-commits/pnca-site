@@ -1,0 +1,185 @@
+name: PNCA M!LK guides through 2027-01-31
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Check all drafts, publish today's issue, or initialize the storefront
+        required: true
+        type: choice
+        default: check
+        options:
+          - check
+          - publish
+          - install
+  schedule:
+    # 09:17 and 20:17 JST. A second invocation only checks an existing release.
+    - cron: '17 0,11 29-31 12 *'
+    - cron: '17 0,11 * 1 *'
+concurrency:
+  group: pnca-milk-editions
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  guides:
+    if: github.repository == 'saitou-commits/pnca-site' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: write
+    outputs:
+      complete: ${{ steps.render.outputs.complete }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Validate queue and stage exactly the approved files
+        id: render
+        env:
+          BASE: ${{ secrets.PNCA_GUIDE_STORES }}
+          BOOK_A: ${{ secrets.PNCA_GUIDE_DEC29_JAN09 }}
+          BOOK_B: ${{ secrets.PNCA_GUIDE_JAN10_JAN20 }}
+          BOOK_C: ${{ secrets.PNCA_GUIDE_JAN21_JAN31 }}
+          OP: ${{ inputs.operation || 'publish' }}
+        run: |
+          python3 - <<'PY'
+          """Publish due, pre-edited static pages. Run only from main."""
+          import base64, datetime as dt, hashlib, html, json, lzma, os, re, subprocess
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          start = dt.date(2026, 12, 29)
+          stop = dt.date(2027, 1, 31)
+          today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
+          host = 'https://pnca.co.jp/guides/'
+          guide = Path('guides/milk-guide.html')
+          sitemap = Path('sitemap.xml')
+          mode = os.environ.get('OP', 'check')
+          def unpack(name):
+              return lzma.decompress(base64.b64decode(os.environ[name], validate=True), memlimit=120000000)
+          def emit(key,val):
+              with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                  print(key+'='+val, file=f)
+          def filelist():
+              return subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          def add(files):
+              subprocess.run(['git','add','--',*sorted(files)],check=True)
+              assert set(filelist()) == files
+
+          assert mode in ('install','check','publish')
+          if mode != 'check' and (today < start-dt.timedelta(days=1) or today > stop):
+              print('Outside publishing window.')
+              raise SystemExit
+          if mode=='install':
+              assert today < start
+              if guide.exists():
+                  print('Already installed.')
+                  raise SystemExit
+              patch=unpack('BASE')
+              assert hashlib.sha256(patch).hexdigest()=='d4a15c61fc35081a60f29c9145bf7a3cdbb9814c6e5360909073009fdd6da2a8'
+              subprocess.run(['git','apply','--index','--whitespace=nowarn','-'],input=patch,check=True)
+              files={'index.html','sitemap.xml'}|{'guides/milk-'+n for n in (
+                  'bulk.html','cards.html','prices.html','guide.html','shibuya.html','shin-okubo.html','journal.css','events.js')}
+              assert set(filelist()) == files
+              emit('changed','yes')
+              emit('verify',' '.join(sorted(files)))
+              print('Tokyo stores, guide index, map and LINE click counters. No future articles.')
+              raise SystemExit
+
+          items=[]
+          for part in ('BOOK_A','BOOK_B','BOOK_C'):
+              items += json.loads(unpack(part))
+          assert len(items)==34
+          assert len({a['file'] for a in items})==34
+          assert len({a['title'] for a in items})==34
+          s=guide.read_text()
+          xml=sitemap.read_text()
+          marker='<!-- pnca editions -->'
+          assert s.count(marker)==1
+          files=set()
+          for j,item in enumerate(items):
+              day=(start+dt.timedelta(days=j)).isoformat()
+              name=item['file']
+              assert item['date']==day and re.fullmatch(r'milk-[a-z0-9-]+[.]html',name)
+              assert name not in ('milk-guide.html','milk-shibuya.html','milk-shin-okubo.html','milk-prices.html','milk-cards.html','milk-bulk.html')
+              article=item['html']
+              assert article.startswith('<!doctype html>') and article.count('<h1>')==1
+              assert 'rel="canonical" href="'+host+name+'"' in article and 'datetime="'+day+'"' in article
+              assert article.count('src="/pnca-analytics.js?')==1 and article.count('src="/guides/milk-events.js"')==1
+              assert article.count('data-message="')==3 and 'lp=nMRu9t' in article
+              route='guides/'+name
+              label='data-issued="'+day+'"'
+              if label in s:
+                  assert s.count(label)==1 and label+' href="'+name+'"' in s
+                  assert Path(route).is_file() and xml.count('<loc>'+host+name+'</loc>')==1
+                  continue
+              assert not Path(route).exists() and host+name not in xml
+              if mode=='check' or day>today.isoformat():
+                  continue
+              assert day==today.isoformat(), 'A previous issue was missed. Review before rescheduling.'
+              esc=html.escape
+              card='<a data-kind="'+esc(item['cat'])+'" '+label+' href="'+name+'"><small>'+day.replace('-','.')+'　/　'+esc(item['cat'])+'</small><b>'+esc(item['title'])+'</b><p>'+esc(item['summary'])+'</p></a>'
+              with open(route,'x',encoding='utf-8') as f:
+                  f.write(article)
+              s=s.replace(marker,marker+'\n'+card)
+              assert xml.count('</urlset>')==1
+              xml=xml.replace('</urlset>','  <url><loc>'+host+name+'</loc><lastmod>'+day+'</lastmod></url>\n</urlset>')
+              xml,n=re.subn(r'(<loc>https://pnca[.]co[.]jp/guides/milk-guide[.]html</loc>)(?:<lastmod>[^<>]*</lastmod>)?',r'\g<1><lastmod>'+day+'</lastmod>',xml)
+              assert n==1
+              files.add(route)
+          ET.fromstring(xml)
+          print('Validated all 34 editions. Published dates:',s.count('data-issued="'))
+          if mode=='check':
+              print('No changes requested.')
+              raise SystemExit
+          if today<start:raise SystemExit
+          assert len(files)<=1
+          if files:
+              guide.write_text(s)
+              sitemap.write_text(xml)
+              add(files|{str(guide),str(sitemap)})
+              emit('changed','yes')
+          emit('verify','guides/'+items[(today-start).days]['file']+' '+str(guide)+' '+str(sitemap))
+          if today==stop and s.count('data-issued="')==34:emit('complete','yes')
+          PY
+      - name: Publish without rewriting history
+        if: steps.render.outputs.changed == 'yes'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "PNCA | M!LK guide $(TZ=Asia/Tokyo date +%F)"
+          git push origin HEAD:main
+      - name: Trigger the existing Pages branch build and verify public bytes
+        if: steps.render.outputs.verify != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PATHS: ${{ steps.render.outputs.verify }}
+          CHANGED: ${{ steps.render.outputs.changed }}
+        run: |
+          set -euo pipefail
+          check_live() {
+            for name in $PATHS; do
+              if [ "$name" = index.html ]; then path=""; else path="$name"; fi
+              curl -fsS --max-time 15 --proto '=https' "https://pnca.co.jp/$path?release=$(git rev-parse --short HEAD)" -o "$RUNNER_TEMP/verify" || return 1
+              cmp -s "$RUNNER_TEMP/verify" "$name" || return 1
+            done
+            return 0
+          }
+          if [ "$CHANGED" != yes ] && check_live; then echo 'Already live.'; exit 0; fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for attempt in $(seq 1 26); do
+            sleep 15
+            if check_live; then echo 'Live response matches the release.'; exit 0; fi
+          done
+          exit 1
+  finish:
+    needs: guides
+    if: needs.guides.outputs.complete == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Stop this schedule after the final verified edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/pnca-milk-202701.yml/disable" --silent

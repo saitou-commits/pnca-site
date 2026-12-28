@@ -461,24 +461,27 @@ body{background:var(--paper);letter-spacing:.005em}header,.nav,main,footer{max-w
 @media(max-width:740px){.story{display:block;padding:4px 0 15px}.story .lede{display:contents}.story{display:flex;flex-direction:column;align-items:stretch;gap:0}.story .eyebrow{order:-3}.story h1{order:-2;font-size:clamp(23px,6.35vw,30px);line-height:1.38;padding:9px 0 14px}.story figure{order:-1;margin:0 0 10px}.story p{line-height:1.78}.story .sale{padding-top:0}.sale div{width:100%;padding:12px 16px}.photolink{border-radius:16px}.focus{grid-template-columns:1fr 1fr;gap:9px}.focus b{font-size:15px;padding:11px}.toc{gap:6px}.toc a{font-size:13px;padding:9px 12px}.visits{grid-template-columns:1fr}.morephotos>div{gap:8px}.morephotos figcaption{font-size:11px}.edition dl div{font-size:14px}.guide-row img{width:82px;margin-right:14px}.mast{margin:4px 0 16px}.mast h1{font-size:26px}.mast p{font-size:15px}.visits aside{padding:12px}.edition{padding:18px}.story figcaption{font-size:12px}}
 '''
 from pathlib import Path
-import hashlib,concurrent.futures as cf,urllib.request
-def photo_bytes(pair):
-    address,expected=pair
-    if not re.fullmatch(r'https://pbs[.]twimg[.]com/media/[A-Za-z0-9_-]{12,26}[.]jpg',address):raise ValueError('photo host')
-    with urllib.request.urlopen(address,timeout=15) as res:
-        data=res.read(1000000)
-    need(data[:3]==bytes.fromhex('ffd8ff') and hashlib.sha256(data).hexdigest()==expected,'photo verification failed for '+address)
-    return data
+import hashlib,base64
 def load_photos():
+    # Store photographs supplied by PNCA. Match their unmodified JPEG bytes before publishing.
     missing={}
     for key,value in ASSETS.items():
         p=Path(key)
         need(not p.is_symlink() and re.fullmatch(r'kpop/photo-[a-z0-9-]+[.]jpg',key),'image path')
         if p.exists():need(hashlib.sha256(p.read_bytes()).hexdigest()==value[1],key+' changed')
-        else:missing[key]=value
+        else:missing[key]=value[1]
     if not missing:return {}
-    with cf.ThreadPoolExecutor(max_workers=4) as pool:
-        return dict(zip(missing,pool.map(photo_bytes,missing.values())))
+    photos={}
+    for package in sorted(ROOT.glob('pnca-photos-20261229*.b64')):
+        need(package.is_file() and not package.is_symlink(),'photo bundle')
+        for part in package.read_text('ascii').split('[')[1:]:
+            name,separate,encoded=part.partition(']\n')
+            need(name in ASSETS and separate and name not in photos,'invalid image entry')
+            data=base64.b64decode(encoded.replace('\n',''),validate=True)
+            need(data[:3]==bytes.fromhex('ffd8ff') and hashlib.sha256(data).hexdigest()==ASSETS[name][1],'photo verification failed for '+name)
+            photos[name]=data
+    need(set(photos)==set(ASSETS),'original PNCA photos missing')
+    return {key:photos[key] for key in missing}
 
 # Product examples use original store photos. Edition details are verified independently.
 def viewcopy(it,lang):

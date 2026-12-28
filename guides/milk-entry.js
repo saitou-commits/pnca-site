@@ -10,7 +10,13 @@
  const src = approved.get(campaign) || (lp && params.get('via')==='milk-guide' ? 8 : defaultPath);
  const route = routes[src];
  const refreshLinks = root => {
-   root.querySelectorAll('[data-pnca-add]').forEach(el => {el.href = route.url;el.rel='noreferrer'});
+   root.querySelectorAll('[data-pnca-add], footer a[href]').forEach(el => {
+     if (!el.hasAttribute('data-pnca-add') && el.href !== routes[6].url && el.href !== routes[8].url) return;
+     // The delivery notice form is in the price-list welcome, not the article welcome.
+     const mail = lp && src === 8 && el.closest('#mail-notice');
+     el.href = (mail ? routes[6] : route).url;
+     el.rel = 'noreferrer';
+   });
    root.querySelectorAll('[data-pnca-qr]').forEach(el => {el.src=route.png});
    root.querySelectorAll('a[href*="milk-"]').forEach(el => {
      const url = new URL(el.href,location.href);

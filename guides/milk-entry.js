@@ -238,7 +238,7 @@
    const total=Number(raw[0])+Number(raw[1]);
    box.querySelector('output').textContent=!raw.every(t=>/^[0-9]{0,7}$/.test(t))?'0以上の整数を7桁以内で入力してください。':
      !raw.some(Boolean)?'点数はこの画面でのみ計算します。':
-     '合計'+total+'点。'+(total>=50?'LINEの写真相談の対象です。個別の発送案内をお待ちください。':'写真相談まであと'+(50-total)+'点です。');
+     '合計'+total+'点。'+(total>=50?'写真相談の対象です。売りたいものの全体写真1枚と、およその点数をLINEでお送りください。':'写真相談まであと'+(50-total)+'点です。');
  }
  box.addEventListener('input',count);window.addEventListener('pageshow',count);count();
 })();

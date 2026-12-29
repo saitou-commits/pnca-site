@@ -36,7 +36,7 @@
  refreshLinks(document);
  document.querySelectorAll('template[data-day]').forEach(t=>refreshLinks(t.content));
  document.querySelectorAll('[data-until]').forEach(el=>{if(Date.now()>=Date.parse(el.dataset.until))el.hidden=true});
- const bar=document.querySelector('.pc-dock'), spot=document.querySelector('.pc-pair'), end=document.querySelector('footer');
+ const bar=document.querySelector('.pc-dock'), spot=document.querySelector('.visit-spot, .visit-buttons') || document.querySelector('.pc-pair'), end=document.querySelector('footer');
  if(bar && spot){
    const show=()=>{
      bar.hidden=spot.getBoundingClientRect().bottom>4 || (!!end && end.getBoundingClientRect().top<innerHeight) || !!(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.nodeName));
@@ -75,7 +75,7 @@
        const ok=!q || fmt(row.dataset.match+row.textContent).includes(q);
        row.hidden=!ok;if(ok)n++;
      }
-     summary.textContent=!q?'全'+list.length+'件':n?n+'件の候補':'一致する候補がありません。入力を短くするか、写真でご確認ください。';
+     summary.textContent=!q?'全'+list.length+'件':n?n+'件の候補':'一致する候補がありません。入力を短くしてみてください。絵柄が分からないままでも店頭へお持ちいただけます。';
    };
    widget.querySelector('button').addEventListener('click',()=>{field.value='';refresh();field.focus()});
    widget.querySelector('.pc-fields').hidden=false;
@@ -148,7 +148,7 @@
       let note = '';
       if (d && d < day.min) note = '来店希望日は今日以降でお選びください。';
       else if (closed) note = reason+'別の日を選ぶか、日付を空欄にしてください。';
-      else if (warn) note = reason+(closeOkubo ? '渋谷店' : '新大久保店')+'の受付状況をLINEでご確認ください。';
+      else if (warn) note = reason+(closeOkubo ? '渋谷店' : '新大久保店')+'の受付時間を下の店舗案内でご確認ください。';
       hint.hidden = !note;
       hint.textContent = note;
       hint.classList.toggle('info',!!note && !closed && !!warn && d >= day.min);
@@ -173,12 +173,13 @@
       else if(n){
         line='トレカ '+n+'枚。';
         if(same&&k) line+=n===k?'すべて同じ柄です。':'同じ柄 '+k+'枚、残り '+(n-k)+'枚です。';
-        if(same) line+='同じ柄は1枚を表にして、束の横に枚数を書いたメモを添えると伝わります。';
-        else if(n>1) line+='数が多い場合は、何回かに分けて写せます。';
-        else line+='表面の四隅まで写してください。';
-        if(n>=50&&!$('#many')) line+='宅配買取は準備中です。まだ発送しないでください。';
+        line+='店頭には写真やLINE登録なしでお持ちいただけます。';
+        if(n>=50) line+='公式トレカだけで50点以上なら、事前にLINEで写真相談もできます。';
       }
-      if(extra)line+='トレカ以外の品物は分けて撮り、取扱いをご確認ください。';
+      if(extra){
+        line+='生写真やグッズは種類ごとに分けると、店頭での確認がスムーズです。';
+        if(!(n>=50))line+='写真相談はM!LKの公式トレカ・生写真・公式グッズの合計50点以上の方が対象です。';
+      }
       view.textContent=line;
     };
     form.addEventListener('submit',ev=>{ev.preventDefault();result()});

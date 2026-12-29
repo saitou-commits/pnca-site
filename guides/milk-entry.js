@@ -174,11 +174,11 @@
         line='トレカ '+n+'枚。';
         if(same&&k) line+=n===k?'すべて同じ柄です。':'同じ柄 '+k+'枚、残り '+(n-k)+'枚です。';
         line+='店頭には写真やLINE登録なしでお持ちいただけます。';
-        if(n>=50) line+='公式トレカだけで50点以上なら、事前にLINEで写真相談もできます。';
+        if(n>=50) line+='M!LK・超特急の公式品が合計50点以上なら、事前にLINEで写真相談もできます。';
       }
       if(extra){
         line+='生写真やグッズは種類ごとに分けると、店頭での確認がスムーズです。';
-        if(!(n>=50))line+='写真相談はM!LKの公式トレカ・生写真・公式グッズの合計50点以上の方が対象です。';
+        if(!(n>=50))line+='写真相談はM!LK・超特急の公式トレカ・生写真・公式グッズを合計50点から。';
       }
       view.textContent=line;
     };
@@ -228,4 +228,17 @@
     img.addEventListener('error',restore,{once:true});
     img.src=pictures[i][0];
  });
+})();
+
+(() => {
+ const box=document.querySelector('#mail-photo .mailSum');
+ if(!box)return;
+ function count(){
+   const raw=Array.from(box.querySelectorAll('input'),el=>el.value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)));
+   const total=Number(raw[0])+Number(raw[1]);
+   box.querySelector('output').textContent=!raw.every(t=>/^[0-9]{0,7}$/.test(t))?'0以上の整数を7桁以内で入力してください。':
+     !raw.some(Boolean)?'点数はこの画面でのみ計算します。':
+     '合計'+total+'点。'+(total>=50?'LINEの写真相談の対象です。個別の発送案内をお待ちください。':'写真相談まであと'+(50-total)+'点です。');
+ }
+ box.addEventListener('input',count);window.addEventListener('pageshow',count);count();
 })();

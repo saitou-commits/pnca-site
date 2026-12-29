@@ -1,0 +1,90 @@
+:root{color-scheme:light;--ink:#231d38;--plum:#563299;--ring:#7444cb;--size:min(100% - 28px,460px);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:#faf9ff;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;font-size:14px;line-height:1.6;min-height:100vh;background:radial-gradient(ellipse at 90% 52%,#ffeff65c,transparent 60%),radial-gradient(ellipse at 3% 25%,#eeebff,transparent 62%);padding:env(safe-area-inset-top) 0 calc(16px + env(safe-area-inset-bottom))}
+h1,h2,p{margin:0}h1,h2,b,.join,.kicker{font-weight:800}
+header,main,nav.also,footer{width:var(--size);margin-inline:auto}
+a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+svg{flex-shrink:0;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
+.defs{position:absolute;width:0;height:0}
+.mast,.maptop,.join,.duo a,.open,.shoptitle,.shoptitle a,.shoptitle h2,summary,.shoplist a,.also a,footer nav{display:flex;align-items:center}
+.mast{justify-content:space-between;min-height:68px;gap:10px;padding-inline:3px}
+.brand{display:block;width:99px;overflow:hidden;height:44px;position:relative;mix-blend-mode:multiply}
+.brand img{width:123%;height:auto;position:absolute;left:-12%;top:50%;transform:translateY(-50%)}
+.maptop{min-height:44px;gap:5px;font-weight:700;font-size:12px}
+.maptop svg:last-child,summary svg{width:14px;height:14px}
+main,.more{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+section,.also{border-radius:24px;box-shadow:0 4px 13px #37265e07;position:relative}
+.feature,.milk{isolation:isolate;overflow:hidden;padding:17px}
+.feature{--accent:var(--plum);background:radial-gradient(ellipse at 80% 10%,#c7b9fd 0%,transparent 52%),linear-gradient(125deg,#eeeaff,#e5dfff 72%,#efeaff);border:1px solid #dcd4ff}
+.poster{position:relative;display:flex;align-items:center;min-height:clamp(161px,43vw,205px);padding:0 2px}
+.headline{position:relative;z-index:3}
+.kicker{display:inline-block;background:#ffffffba;border-radius:9px;font-size:11px;line-height:1;letter-spacing:.1em;padding:7px 10px;color:var(--accent)}
+h1{font-size:clamp(22px,6.15vw,30px);line-height:1.34;letter-spacing:-.045em;margin-top:10px}
+h1 em{color:var(--accent);font-style:normal;font-size:1.18em;letter-spacing:-.032em}
+.pair{position:absolute;inset:-2% -1% 0 48%;pointer-events:none}
+.feature .pair{left:51%}
+.print,.tape,.spark{position:absolute}
+.print{padding:4px 4px 9px;background:white;border-radius:8%;box-shadow:0 6px 14px #5039812e,0 1px 3px #51368c20;overflow:hidden}
+.print img,.cardpic{display:block;width:100%;height:100%;object-fit:cover;border-radius:5%}
+.print.rear{width:59%;left:4%;top:9%;height:73%;transform:rotate(-12deg)}
+.print.front{width:63%;right:2%;bottom:8%;height:75%;transform:rotate(9deg)}
+.feature .rear img{object-position:63% center}
+.feature .front img{object-position:70% center}
+.tape{width:38%;height:10%;background:#fff6c4cf;right:5%;top:14%;box-shadow:0 1px 1px #846b4722;transform:rotate(15deg)}
+.spark{stroke:none;fill:#fff;filter:drop-shadow(0 2px 1px #43277b1a)}
+.s1{width:14%;height:14%;top:0;left:1%}.s2{width:19%;height:19%;left:18%;bottom:4%}
+.intro>p:first-child{font-size:13px;line-height:1.72;font-weight:650;margin:10px 0 13px 1px;text-wrap:pretty}
+.join{color:white;background:linear-gradient(120deg,#028f46,#008747);box-shadow:0 3px 0 #096a3d;min-height:56px;border-radius:16px;padding:10px 12px;gap:8px;justify-content:center;font-size:clamp(14px,4vw,17px);line-height:1.42;letter-spacing:-.025em}
+.chat{display:inline-grid;place-items:center;font-size:10px;font-weight:900;color:#00834a;background:#fff;border-radius:50%;width:31px;min-width:31px;height:25px;position:relative;font-family:Arial,sans-serif;letter-spacing:-.065em}
+.chat:after{content:"";position:absolute;bottom:-2px;left:9px;width:7px;height:6px;transform:skewX(-38deg);background:white}
+.join svg{width:20px;height:20px;stroke-width:2.25}
+.how,details p{font-size:12px;line-height:1.72;margin:16px 2px 0}
+details{margin:0 2px}
+details p{margin:0;padding-top:2px}
+summary{list-style:none;justify-content:center;gap:3px;font-weight:700;color:var(--plum);font-size:12px;min-height:44px}
+summary::-webkit-details-marker{display:none}summary svg{transform:rotate(90deg)}
+details[open] summary svg{transform:rotate(-90deg)}
+.open{margin:6px 0 10px;justify-content:center;min-height:44px;color:#075734;background:#fff;border-radius:12px;gap:5px;font-size:13px;font-weight:700}
+small{display:block;color:#534d6c;line-height:1.55;font-size:11px;margin:0 2px}
+.milk{--accent:#98365d;background:radial-gradient(ellipse at 86% 20%,#ffc3da,transparent 56%),linear-gradient(125deg,#fff2f6,#ffe3ef);border:1px solid #f6d9e5}
+.milk .poster{min-height:clamp(118px,31vw,149px);margin-bottom:12px}
+.milk .pair{inset:-9% 2% 0 56%}
+.milk .print{padding:3px;aspect-ratio:113/180;width:auto;height:84%}
+.milk .front{bottom:2%;right:4%}.milk .rear{top:8%;left:6%}
+.milk .tape{top:11%;right:5%;background:#fff6cbd9}
+.milk .s2{left:19%;bottom:0}
+.milk h2{margin:8px 0 4px;font-size:clamp(18px,5.4vw,24px);line-height:1.3;letter-spacing:-.04em}
+.milk p{font-size:12px;font-weight:600}
+.duo,.shoplist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.duo a{background:#fff;justify-content:space-between;gap:3px;border-radius:13px;min-height:48px;padding:9px 14px;box-shadow:0 2px 0 #dfbbce;font-weight:800;font-size:15px;color:#61263c}
+#shops,.also{background:#fff;border:1px solid #e9e6f1;padding:9px 16px 16px}
+.shoptitle{justify-content:space-between;min-height:47px;margin-bottom:4px}
+.shoptitle h2{gap:4px;font-size:16px}.shoptitle h2 svg{color:#7952c2}
+.shoptitle a{gap:2px;min-height:44px;font-size:12px;color:#655f79}
+.shoptitle a svg,.shoplist a svg{height:14px;width:14px}
+.shoplist a{justify-content:space-between;background:#f7f6fb;border-radius:12px;padding:10px 11px;gap:3px;line-height:1.5;min-height:63px}
+.shoplist b{display:block;font-size:13px}
+.shoplist span{font-size:11px;color:#5f5970}
+.shoplist .own{background:#eee9ff;color:var(--plum);box-shadow:inset 0 0 0 1px #d6c8ff}
+nav.also{margin-top:15px;padding-block:0}
+.also a{font-size:13px;font-weight:650;min-height:50px;gap:9px;justify-content:space-between;padding-block:8px}
+.also a+a{border-top:1px solid #eeeaf4}
+footer{text-align:center;font-size:11px;color:#615970;margin-top:9px}
+footer nav{gap:0 17px;justify-content:center;flex-wrap:wrap}
+footer a{display:flex;align-items:center;min-height:44px}
+footer span{display:block;font-family:Arial,sans-serif;letter-spacing:.08em}
+@media (max-width:360px){:root{--size:calc(100% - 20px)}.feature,.milk,#shops{padding:12px}.shoplist{gap:6px}.shoplist a{padding-inline:7px}.join{padding-inline:6px;gap:5px}.duo a{padding-inline:9px}.mast{min-height:55px}.brand{width:80px}.pair{left:49%}.milk .pair{right:0}.milk .rear{left:3%}}
+@media (max-width:344px){h1{font-size:20px}.feature .pair{left:52%}}
+@media (min-width:864px){:root{--size:min(100% - 72px,920px)}
+ .mast{min-height:91px}.brand{width:132px;height:54px}.maptop{font-size:14px}
+ main{grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+ .feature{padding:23px 24px;min-height:100%}.more{gap:17px}
+ .how,.intro>p:first-child{font-size:14px}summary,.milk p{font-size:13px}
+ .poster{min-height:208px}h1{font-size:clamp(26px,3vw,31px)}.milk .poster{min-height:149px}.milk{padding:19px 20px}
+ .milk h2{font-size:22px}.feature small{font-size:12px}.shoplist b{font-size:14px}.shoplist a{min-height:74px}
+ .shoplist span{font-size:12px}.shoptitle{min-height:52px}.shoplist{gap:12px}
+ nav.also{display:grid;grid-template-columns:1fr 1fr;padding:0;margin-top:19px;border-radius:18px}
+ .also a{padding:12px 19px;min-height:58px;font-size:14px}.also a+a{border-top:0;border-left:1px solid #eeeaf4}
+ footer{font-size:12px}}
+@media (hover:hover){a:hover,summary:hover{filter:brightness(.93);text-decoration:underline;text-underline-offset:3px}.join:hover{filter:brightness(1.07);text-decoration:none}}

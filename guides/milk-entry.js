@@ -242,3 +242,30 @@
  }
  box.addEventListener('input',count);window.addEventListener('pageshow',count);count();
 })();
+
+/* Reading layout for dated M!LK articles. The links and forms are the original nodes. */
+;(()=>{
+ 'use strict';
+ const b=document.body;
+ if(!b?.matches('body.pc-edition[data-pnca="8"]')||!/^\/guides\/milk-[a-z0-9-]+\.html$/.test(location.pathname))return;
+ const intro=b.querySelector('article .pc-cover .pc-intro'),time=intro?.querySelector('.pc-meta time'),day=time?.dateTime;
+ if(!day||day<'2026-12-31'||day>'2027-01-31'||b.classList.contains('pn-reading'))return;
+ const lead=b.querySelector('.pc-answers>.pc-lead'),chapters=Array.from(b.querySelectorAll('.pc-text>.pc-chapter[id]>h2'));
+ if(!lead||!chapters.length||!intro.querySelector('h1'))return;
+ const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
+ const panel=make('nav'),list=make('ul');
+ panel.setAttribute('aria-label','この記事の目次');
+ panel.className='pn-index';
+ for(const h of chapters){
+   const copy=h.cloneNode(true);
+   copy.querySelector('em')?.remove();
+   const li=make('li'),link=make('a',copy.textContent.trim());
+   link.href='#'+h.parentElement.id;
+   li.append(link);list.append(li);
+ }
+ panel.append(make('b','この記事でわかること'),list);
+ time.textContent=day.replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$1年$2月$3日');
+ intro.append(time);
+ lead.after(panel);
+ b.classList.add('pn-reading');
+})();

@@ -269,3 +269,111 @@
  lead.after(panel);
  b.classList.add('pn-reading');
 })();
+
+/* PNCA LE1. Same content, one optional LINE panel. Original article and price links are the fallback. */
+;(()=>{
+ 'use strict';
+ const path='/guides/milk-love-engine.html',target=location.pathname===path;
+ const pricing=location.pathname==='/guides/milk-prices.html' && location.search==='?via=milk-guide';
+ if(location.origin!=='https://pnca.co.jp'||!(pricing||target)||window.__pncaLE1)return;
+ window.__pncaLE1=true;
+ const key='pnca-le1-arm',handoff='pnca-le1-visit',id='G-HBLXM2R819';
+ const stop=Date.parse('2027-01-28T00:00:00+09:00');
+ const active=()=>Date.now()<stop&&!window['ga-disable-'+id]&&navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=='1'&&typeof window.gtag==='function'&&window.__pncaAnalytics;
+ const forget=()=>{try{localStorage.removeItem(key);sessionStorage.removeItem(handoff)}catch{}};
+ if(Date.now()>=stop){forget();return}
+ if(!active()||document.prerendering&&target===false)return;
+ const clean=u=>u.pathname===path&&u.origin===location.origin&&![...u.searchParams.keys()].some(k=>/^(?:utm_|gclid|gbraid|wbraid|fbclid|ttclid|twclid|msclkid|dclid|via$|src$|ref$|campaign)/i.test(k));
+ if(target){
+   if(!clean(new URL(location.href))||!document.querySelector('article #yamanaka .tile')||!document.querySelector('article #visit #large'))return;
+ }else{
+   try{if(!clean(new URL(document.referrer)))return}catch{return}
+ }
+ const routes={"a":{"url":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=VT33P9&liff_id=2009863602-TvfXMgIf","qr":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmCAAAAADqr2IGAAADtklEQVR42u3bUW7jMAwFwNz/0rsHKBq8RzpFbI2+im5iS6MCFEnt658RjBcCTJgwYcKEycCECRMmTJgwGZgwYcKECRMmAxOmP2F6xePnt357QvKWn7+vl/T2aflaMGHChAnTCUzJhPLFvwdNfm43ab8WTJgwYcJ0AtP7sP3baxKg/O154N+vBRMmTJgwYdoE4Hyi75Ph/LiACRMmTJgwXcXUJr1JqpwUf9s0GBMmTJgwYZolqLOW4Xu4HOsTBWtMmDBhwvRspnzZ3//zV9xvwoQJEyZMX8PUjjyoJ6lvHvLbS7HD1WHChAkTpscx5QE1WcZ7sv0V1baBWifPmDBhwoTp0UybcN5evkk2rCVoW5uYMGHChOkEpn2pNAHaXO7JL+u0rU1MmDBhwnQCU34g+MuEeZ8etxuGCRMmTJiezdQG5ln5NZ9D8vxkSy4u8mLChAkTppszvQ/J7beSAJ9Dz55fbxgmTJgwYXocU54MzwJzfuBom6btdl5QC8eECRMmTDdkmhVDZ1PZXB5tN/iD5yZMmDBhwnQrpmuPCLM0OE+tk+evitGYMGHChOlxTLNkMklT80m3h4k8Ca+3BxMmTJgwPZQpb1u2V1fz8D8Dml1jxYQJEyZM5zC1oT3/fZtCbxDzd60qBJgwYcKE6YZM+xJtTpYnq3nyfFWrFRMmTJgwPZVp1hpsF5yPvBy8ufyKCRMmTJjOYdpcoGnT4PwJs0Zm/nlMmDBhwnQO0ycC/76gPGu1tn8EmDBhwoTpHKbZJNoUerYBbfNyUyDGhAkTJkxPZWrT2qQVmjdN2wDfptaYMGHChOlkpvaizKaE2haao4XFSfsFtXBMmDBhwnRbpiRstw3IdktayvbiDiZMmDBhwjQrlbZHipZgdnkoLxxjwoQJE6YTmPILN3loT6bbXrj5oiIvJkyYMGG6FVM+oTat3VwezZ+5abViwoQJE6bTmGZpavuvs//CsWmyRm/BhAkTJkzHMO2bjm3Zd5Yqv+IR/RFgwoQJE6bHMbWj5Zs1HfdFW0yYMGHChGkWUPP0OA/k7XFkw7pKfTFhwoQJ022ZZgXWvGGZh+erWpUfL/JiwoQJE6YbMuWBNvn8JjWdJcCb+WDChAkTJkz7VLk9QLTF3M3xBRMmTJgwYWoLuJu2aL4B+eZFzVpMmDBhwvRopvwzs4Qz/9ZsO9u2KCZMmDBhOodptoxZeJ59N0mPN0CYMGHChOmpTAYmTJgwYcKEycCECRMmTJgwGZgwYcKECRMmAxOmj43/WVpTiYw4f44AAAAASUVORK5CYII="},"b":{"url":"https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=DLYEBN&liff_id=2009863602-TvfXMgIf","qr":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASYAAAEmCAAAAADqr2IGAAADxUlEQVR42u3bUXIiMQwFQO5/6ewBUrDvyWYX7PYXFRhm3E6VLEs8foxgPBBgwoQJEyZMBiZMmDBhwoTJwIQJEyZMmDAZmDD9E6ZHPH5//tlffn//s9e77jKbCyZMmDBhuofpL2Hy5fRe/z2fRvs8vz/ZzgUTJkyYMN3GlDx6HtRfP1Z+1bN3k6vaZcCECRMmTJiimwXQr6eabDgwYcKECROm920I8hQ3v6pNYnctOSZMmDBhuodp/TNLpcR4ed43F0yYMGHCdCpT27jzya8/qL8JEyZMmDB9ANNszNLapI01OdKdJcbRvDBhwoQJ03FM+SPONgd5MTIP8Pkd64XEhAkTJkyHMq207KyXNvPy567WIkyYMGHCdA9TG1BnSeyMb6WoOUuVMWHChAnTeUztsWzbupq3pa5sJmagmDBhwoTpNqb24HUleV6BSxL44b8FJkyYMGE6mikP+bMJtwXRZ98/Ow5+S9UXEyZMmDB9PNMs5LfBeJ2gXcJ204MJEyZMmE5lyoNlm8rmG4iVhHbGjQkTJkyY7mFqCXaVDx/BSEJ4fjy9Yd+ECRMmTJi+kCk/5F1JMld+PjFLaIfcmDBhwoTpaKbk9fq1e4uUbTK8ub8JEyZMmDB9PFOSmq5c29IXU4oXY1vVFxMmTJgwfSFT2+KZJ8DJVXmxM2k2/Q+NO5gwYcKE6eOZ8jLhSnPMrI21fT37AQYmTJgwYTqbKT/MbUPySrDP79tuDjBhwoQJ021M7ZfmRcRZ2pxvOHal1pgwYcKE6QamPIFceayVQ9h2MzErzWLChAkTplOZkobOPBgnQCsBPt92bC5nYsKECROmL2TKC4QrHG2anR8o582pmDBhwoQJU93mUiacOW7+/W3SjgkTJkyYbmbKQ3IeaNtJ5os3Oz7GhAkTJkx3Mu0K28lk8kJpe9SbPM+wnIkJEyZMmI5gapPYWcCeFSPbg+a3HPJiwoQJE6ZDmdr0Mg/krxPplaac2bYAEyZMmDCdzZQ8dBFc461Gft/1RBoTJkyYMN3G1I5hoI3bSdsUepauY8KECROme5jats5dDaZtgJ+lxO2iYsKECROmU5mScF6nkaPQnqfT+dHztnImJkyYMGH6cqa2fNgeyK6UP9vj3bekvpgwYcKE6TKm9nC2TaHzd9siKyZMmDBhwjSbwEob0N5NRruhwYQJEyZMNzANg2jcfLNS4Ez4ZkuOCRMmTJhuYJodle5tEm0nlife+cCECRMmTOcxGZgwYcKECRMmAxMmTJgwYcJkYMKECRMmTJgMTJjeNv4AQk+/HZ2ShvkAAAAASUVORK5CYII="}};
+ function start(){
+  if(!active()||document.hidden)return;
+  document.removeEventListener('visibilitychange',start);
+  let arm,stamp;
+  try{
+   if(localStorage.getItem('pnca-analytics-off')==='1')return;
+   arm=localStorage.getItem(key);
+   if(target){
+    if(arm!=='a'&&arm!=='b'){localStorage.setItem(key,Math.random()<0.5?'a':'b');arm=localStorage.getItem(key)}
+    if(arm!=='a'&&arm!=='b')return;
+    sessionStorage.setItem(handoff,arm+':'+Date.now());
+   }else{
+    if(arm!=='a'&&arm!=='b')return;
+    const visit=(sessionStorage.getItem(handoff)||'').split(':');
+    stamp=Number(visit[1]);
+    if(visit[0]!==arm||!Number.isFinite(stamp)||Date.now()-stamp>3600000||stamp>Date.now())return;
+   }
+  }catch{return}
+  const route=routes[arm],undo=[];
+  let observer,finished=false,seen=false,timer;
+  const valid=()=>!finished&&active();
+  const track=kind=>{if(valid())window.gtag('event','pnca_le1_'+kind+'_'+arm,{send_to:id})};
+  function revert(){
+   if(finished)return;
+   finished=true;observer?.disconnect();clearTimeout(timer);
+   for(const f of undo)f();
+   if(Date.now()>=stop||window['ga-disable-'+id])forget();
+  }
+  function check(){
+   if(!valid()){revert();return}
+   try{if(localStorage.getItem(key)!==arm||localStorage.getItem('pnca-analytics-off')==='1'){revert();return}}catch{revert();return}
+   if(target)try{sessionStorage.setItem(handoff,arm+':'+Date.now())}catch{}
+   if(!document.hidden&&!seen&&observer){observer.disconnect();observer.observe(document.getElementById('pn-le1'))}
+  }
+  function schedule(){
+   const left=stop-Date.now();
+   if(left<=0){revert();return}
+   timer=setTimeout(schedule,Math.min(left,86400000));
+  }
+  if(target){
+   const anchor=document.getElementById(arm==='a'?'visit':'yamanaka');
+   if(!anchor||document.getElementById('pn-le1'))return;
+   const style=document.createElement('style');style.textContent="#pn-le1{box-sizing:border-box;display:flex;gap:18px;align-items:center;position:relative;isolation:isolate;margin:32px 0 40px;border:1px solid #93c9af;border-radius:6px;background:#fff;padding:21px 23px 17px;line-height:1.6;text-align:left;color:#303637}#pn-le1 *{box-sizing:border-box}#pn-le1 .le-main{flex:1;min-width:0}#pn-le1 .le-title{display:block;font-size:clamp(17px,2.4vw,21px);line-height:1.45;font-weight:750;letter-spacing:.005em;font-feature-settings:\"palt\";text-wrap:balance;color:#123f33}#pn-le1 p{font:inherit;letter-spacing:.01em;margin:9px 0 13px;font-size:15px;line-height:1.8}#pn-le1 p b{white-space:nowrap;color:#07623f;background:linear-gradient(transparent 59%,#cdf7dd 59%)}#pn-le1 .le-main>a{display:flex;gap:9px;align-items:center;justify-content:center;min-height:46px;padding:10px 6px;text-align:center;font-size:16px;font-weight:750;color:white;background:#00884a;border-radius:5px;text-decoration:none}#pn-le1 .le-main>a:hover{background:#006e3d}#pn-le1 .le-main>a+a{min-height:40px;background:none;color:#276450;text-decoration:underline;text-underline-offset:3px;font-size:13px;margin:3px 0 0;padding:8px 2px;font-weight:500}#pn-le1 .le-main>a:first-of-type:before{content:\"\";display:block;width:20px;height:17px;background:white;border-radius:50%;clip-path:polygon(0 0,100% 0,100% 80%,60% 85%,27% 100%,32% 80%,0 80%)}#pn-le1 .le-qr{background:white;display:grid;justify-items:center;gap:2px;font-size:12px;color:#445b58;margin-bottom:10px}#pn-le1 .le-qr img{display:block;width:132px;height:132px;image-rendering:pixelated}@media(max-width:760px){#pn-le1 .le-qr{display:none}#pn-le1{padding:18px 16px 8px;margin:27px 0 32px}#pn-le1 .le-title{font-size:18px}}@media(max-width:360px){#pn-le1{padding:15px 12px 6px}#pn-le1 p{font-size:14px}#pn-le1 .le-title{font-size:16px}}@media print{#pn-le1{display:none}}";
+   const box=document.createElement('div');box.id='pn-le1';box.setAttribute('role','region');box.setAttribute('aria-labelledby','le1-title');
+   box.innerHTML='<div class="le-main"><b id="le1-title" class="le-title">M!LKのトレカ45柄を、あとで見返す</b><p>PNCAを友だち追加して、トークで<b>「M!LK買取」</b>とだけ送ると、45柄の買取表が画像で届きます。</p><a class="le-add" rel="noreferrer">LINEで友だち追加</a><a class="le-chat" href="https://line.me/R/oaMessage/%40259wztqd/?M%21LK%E8%B2%B7%E5%8F%96" rel="noreferrer">追加済みの方は「M!LK買取」を開く ↗</a></div><div class="le-qr"><img alt="スマホでPNCA公式LINEを友だち追加するQRコード" width="132" height="132">スマホで読み取る</div>';
+   box.querySelector('.le-add').href=route.url;box.querySelector('img').src=route.qr;
+   document.head.append(style);anchor.after(box);
+   undo.push(()=>{box.remove();style.remove()});
+   track('read');
+   if('IntersectionObserver' in window){
+    observer=new IntersectionObserver(rows=>{
+      if(valid()&&!document.hidden&&!seen&&rows.some(r=>r.intersectionRatio>=0.5)){
+        seen=true;track('seen');observer.disconnect()
+      }
+    },{threshold:0.5});
+    observer.observe(box);
+   }
+  }else{
+   // Only the article's existing 08 links on its immediate price-table visit.
+   // Leave campaign, chat, shipping notification (06), and all other referrers unchanged.
+   const old='https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=nMRu9t&liff_id=2009863602-TvfXMgIf';
+   const links=Array.from(document.querySelectorAll('a[data-pnca-add],footer a')).filter(el=>!el.closest('#mail-notice')&&el.href===old);
+   if(!links.length)return;
+   for(const el of links){el.href=route.url;undo.push(()=>{if(el.href===route.url)el.href=old})}
+   for(const el of document.querySelectorAll('#chart img[data-pnca-qr]')){
+    const oldQR=el.src;el.src=route.qr;undo.push(()=>{if(el.src===route.qr)el.src=oldQR})
+   }
+   track('prices');
+  }
+  const clicks=e=>{
+   if(!valid()){revert();return}
+   const el=e.target.closest?.('a[href]');if(!el)return;
+   if(el.href===route.url)track(target?'click':'priceclick');
+   else if(target&&el.matches('#pn-le1 .le-chat'))track('chat');
+   else if(target&&el.dataset.shop)track('store');
+   else if(target&&el.dataset.card)track('card');
+   else if(pricing&&el.hostname==='www.google.com'&&el.pathname==='/maps/dir/')track('map');
+  };
+  document.addEventListener('click',clicks,true);
+  window.addEventListener('pageshow',check);
+  document.addEventListener('visibilitychange',check);
+  window.addEventListener('storage',check);
+  undo.push(()=>{document.removeEventListener('click',clicks,true);window.removeEventListener('pageshow',check);document.removeEventListener('visibilitychange',check);window.removeEventListener('storage',check)});
+  schedule();
+ }
+ if(document.hidden)document.addEventListener('visibilitychange',start);else start();
+})();

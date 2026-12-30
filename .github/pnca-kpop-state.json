@@ -1,5 +1,5 @@
 {
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "pages": {
     "kpop/ateez-en.html": "3b0ea162045dee66bebd81775deaabe39dcbb26b392eab0b12e9c9b5e9f8d2af",
     "kpop/ateez.html": "7bdedd9ac9223e897265aca02ddd454dbfaeb79953783b2f7977a231ea6931f2",
@@ -7,6 +7,8 @@
     "kpop/illit-ko.html": "e233078e0f3eabb8b5a714fd341a8831f17d2e1d32f8dbda6d39f30d12c82379",
     "kpop/illit-zh-hant.html": "256a297fc2165fe356a80eda09c7250a60674e515c7939edc8438ef098a74695",
     "kpop/illit.html": "5bacf2c311c449a3dd7903c74af048122719308efcd2fa55f3e5e4cde332b3f6",
+    "kpop/ive-en.html": "0fd9d2b106f8659588b38bd2acdeb9c87c418efd6fa4932ca54b2b13b472d2a4",
+    "kpop/ive.html": "678791977b3f789c987d515decd65c2dbd569c5024443d5892ccee9d4826b5cb",
     "kpop/nct-wish-zh-hant.html": "9e04ce3fefa77d3befbff5cbbd220e10ad9e56d9e0e99f6fa4fba2e94a91691b",
     "kpop/nct-wish.html": "fc0ffce1e1d8e3de2c4443f9a6188842651f287051718b31dcb53a3de374a658",
     "kpop/stray-kids-en.html": "c97417512b461e3ec81fc4f7469274b52b8c4cf8680e09208b80119c5fbee5ec",
@@ -18,10 +20,10 @@
   "shared": {
     "kpop/guide.css": "6d022b910855d5ea1e2b2042028349bc9613941036b26fd6f09e8e0ed48372fb",
     "kpop/guide.js": "1145b615ea496271aaa1ef56b8f92b803726c48c50a476634315fa78c013df25",
-    "kpop/index-en.html": "756e180ee3d3e0f1190f9fd70feb6620d261b52eaef4f192acb5fef42bdc0297",
+    "kpop/index-en.html": "695f7ed9ce4cc92238938702b7792521c0b329a1bd721cf51b20d77d1d9de624",
     "kpop/index-ko.html": "04a00db12104bef2502417b2a0dbd255ecbf48aadc519f875ad21d8e7034f051",
     "kpop/index-zh-hant.html": "a0f8beb4f427a28d5b87394ca13537f67b349fc77c6e0f0dd5c83e854c68bdde",
-    "kpop/index.html": "4b71041b77715c629d4f8f24ffae85f504641dd5a7e2167747b7c7fff79593b9",
+    "kpop/index.html": "59df3c886c37a5fa371caf5e5bbca84af2454f77c246d0cbec6bf8d8497921ca",
     "kpop/shin-okubo-en.html": "c77a2dc2cfd27e080bc7f5041e9f5a5be37338c5e18347af30e6156eebeefcdb",
     "kpop/shin-okubo-ko.html": "dbfd6183965f358d136d6826d7b4b6b2218dcaa6f9248f58d5fbf4ea3a53af0d",
     "kpop/shin-okubo-zh-hant.html": "baf511741ee440cb18e4cc73e2f657d8624404f08e07dd44a97075e0890bf700",

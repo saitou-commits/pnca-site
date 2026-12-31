@@ -1,5 +1,5 @@
 {
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "pages": {
     "kpop/ateez-en.html": "3b0ea162045dee66bebd81775deaabe39dcbb26b392eab0b12e9c9b5e9f8d2af",
     "kpop/ateez.html": "7bdedd9ac9223e897265aca02ddd454dbfaeb79953783b2f7977a231ea6931f2",
@@ -14,16 +14,19 @@
     "kpop/stray-kids-en.html": "c97417512b461e3ec81fc4f7469274b52b8c4cf8680e09208b80119c5fbee5ec",
     "kpop/stray-kids-ko.html": "454c15a100003dfb4330189d9cc0667a79d13c464848229a5f94400736e35dea",
     "kpop/stray-kids-zh-hant.html": "ab46e05ac617b379c42158c7efe229f4dc03d6f9f63f21c5b8f232912bfe7bfc",
-    "kpop/stray-kids.html": "d4855bc13d5de2953bb1450287b5f5bdbe9f2b2da1e1cdeaeeef5da52a9f317e"
+    "kpop/stray-kids.html": "d4855bc13d5de2953bb1450287b5f5bdbe9f2b2da1e1cdeaeeef5da52a9f317e",
+    "kpop/txt-en.html": "69edb02dfe6185480dbb1db58f76524d6abf15dcba414c357aaf44ba6858df04",
+    "kpop/txt-ko.html": "1e822a66ed3a334d0105286b5f6f94e00f549a0e04b912b87794ecefe4ae57db",
+    "kpop/txt.html": "dd9125d9587cc98fc61b5d752c2c7ef6ba2190749d6ccb8842688e5a32a79001"
   },
   "photo_edition": 1,
   "shared": {
     "kpop/guide.css": "6d022b910855d5ea1e2b2042028349bc9613941036b26fd6f09e8e0ed48372fb",
     "kpop/guide.js": "1145b615ea496271aaa1ef56b8f92b803726c48c50a476634315fa78c013df25",
-    "kpop/index-en.html": "695f7ed9ce4cc92238938702b7792521c0b329a1bd721cf51b20d77d1d9de624",
-    "kpop/index-ko.html": "04a00db12104bef2502417b2a0dbd255ecbf48aadc519f875ad21d8e7034f051",
+    "kpop/index-en.html": "4643bd881ebde0cbac77225496a8c3c5853761118492538a4469c42f3509301c",
+    "kpop/index-ko.html": "cfd8e6936dc5884e10d4467e6cc6d8585198b2e2d4ea37db1c026f09a3d2ea1b",
     "kpop/index-zh-hant.html": "a0f8beb4f427a28d5b87394ca13537f67b349fc77c6e0f0dd5c83e854c68bdde",
-    "kpop/index.html": "59df3c886c37a5fa371caf5e5bbca84af2454f77c246d0cbec6bf8d8497921ca",
+    "kpop/index.html": "23f4ba43b57b1c769099e74ffb312761e2723fb56cb7e2b9b6c9fa3afa44cb3a",
     "kpop/shin-okubo-en.html": "c77a2dc2cfd27e080bc7f5041e9f5a5be37338c5e18347af30e6156eebeefcdb",
     "kpop/shin-okubo-ko.html": "dbfd6183965f358d136d6826d7b4b6b2218dcaa6f9248f58d5fbf4ea3a53af0d",
     "kpop/shin-okubo-zh-hant.html": "baf511741ee440cb18e4cc73e2f657d8624404f08e07dd44a97075e0890bf700",

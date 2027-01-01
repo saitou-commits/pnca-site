@@ -284,6 +284,20 @@ document.documentElement.classList.add('js');
     ['tiktok|paid_social|pnca_mail_trial01|mp01','T01']
   ]);
   const ad = labels.get(['utm_source','utm_medium','utm_campaign','utm_content'].map(one).join('|')) || 'other';
+  // Keep the ordinary consultation link unless this is X01 and all four original buttons are intact.
+  if (ad === 'X01' && location.origin === 'https://pnca.co.jp' &&
+      location.pathname === '/guides/milk-mail.html' && !window['ga-disable-' + id] &&
+      navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1') {
+    let allowed = false;
+    try { allowed = localStorage.getItem('pnca-analytics-off') !== '1'; } catch {}
+    const slots = [...document.querySelectorAll('a[data-mail-button]')];
+    const common = 'https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=a5apHY&liff_id=2009863602-TvfXMgIf';
+    if (allowed && slots.map(a => a.dataset.mailButton).join(',') === '01,02,03,04' &&
+        slots.every(a => a.href === common)) {
+      const x01 = common.replace('&lp=a5apHY&', '&lp=3SCYSC&');
+      for (const a of slots) a.href = x01;
+    }
+  }
   document.addEventListener('click', event => {
     const a = event.target.closest && event.target.closest('a[data-mail-button]');
     if (!a || a.hostname !== 'liff.line.me' || typeof window.gtag !== 'function' ||

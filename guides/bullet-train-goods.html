@@ -33,7 +33,7 @@ header .brand{color:var(--ink);text-decoration:none}footer nav{display:flex;gap:
 <details open><summary>写真を送ったら、すぐに荷物を発送していい？</summary><p>現在は写真相談のみです。写真を送っても正式な申込にはなりません。当店から発送方法の個別案内が届くまでお待ちください。最新の条件は<a href="milk-mail.html#faq">宅配のご案内</a>でご確認ください。</p></details>
 <details><summary>一部だけ売りたいときは？</summary><p>宅配では全品売却か全品返却を選びます。自己都合の返送料はお客様負担です。大切な品は写真を撮る前に手元に残してください。</p></details>
 <details><summary>M!LKのトレカを少しだけ売りたい場合は？</summary><p>渋谷店と新大久保店で、M!LKの公式トレカは1枚から店頭で相談できます。事前の写真やLINE登録は不要です。本人確認書類をご用意のうえ、<a href="milk-prices.html#shops">店舗と当日の受付情報</a>をご確認ください。</p></details>
-</section><footer><nav aria-label="関連ページ"><a href="milk-mail.html#examples">2組の店頭買取例6件</a><a href="milk-guide.html">M!LKの買取ガイド</a><a href="../">PNCA公式サイト</a><a href="../privacy.html">プライバシーポリシー</a></nav>株式会社PNCA　古物商許可　大阪府公安委員会 第62107R071252号</footer></footer></main>
+</section><footer><nav aria-label="関連ページ"><a href="buyback-cases.html">2組の店頭買取実績を品目で探す</a><a href="milk-mail.html#examples">写真ギャラリーを見る</a><a href="milk-guide.html">M!LKの買取ガイド</a><a href="../">PNCA公式サイト</a><a href="../privacy.html">プライバシーポリシー</a></nav>株式会社PNCA　古物商許可　大阪府公安委員会 第62107R071252号</footer></footer></main>
 <script>
 const el=id=>document.getElementById(id),a=el('bt'),b=el('milk');
 function sync(){const f=[a,b].map(i=>i.value.normalize('NFKC').trim()),valid=f.every(n=>/^\d{0,5}$/.test(n)),sum=Number(f[0])+Number(f[1]);el('total').textContent=valid?'合計 '+sum.toLocaleString('ja-JP')+'点':'点数を確認してください';el('message').textContent=!valid?'0以上の整数を入力してください。':!sum?'売りたい公式品の点数を入力してください。':sum<50?'写真相談は合計50点からです。あと'+(50-sum)+'点で対象です。':'写真相談の対象です。フォームでは「'+(Number(f[0])&&Number(f[1])?'両方':Number(f[0])?'超特急':'M!LK')+'」と「'+(sum<100?'50〜99点':sum<200?'100〜199点':'200点以上')+'」を選んでください。まだ発送しないでください。';el('ready').hidden=!valid||sum<50}

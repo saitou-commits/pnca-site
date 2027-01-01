@@ -274,6 +274,11 @@ document.documentElement.classList.add('js');
   const q = new URLSearchParams(location.search);
   const one = key => q.getAll(key).length === 1 ? q.get(key) : '';
   const labels = new Map([
+    ['x|paid_social|pnca_mail_trial02|launch','X2'],
+    ['instagram|paid_social|pnca_mail_trial02|launch','I2A'],
+    ['instagram|paid_social|pnca_mail_trial02|cards77','I2B'],
+    ['google|cpc|pnca_mail_trial02|milk','G2M'],
+    ['google|cpc|pnca_mail_trial02|bullettrain','G2T'],
     ['x|paid_social|pnca_mail_trial01|mp01','X01'],
     ['instagram|paid_social|pnca_mail_trial01|mp01','IG01'],
     ['google|cpc|pnca_milk_search|milk_mail01','G01'],
@@ -283,7 +288,101 @@ document.documentElement.classList.add('js');
     ['line|paid_social|pnca_mail_trial01|mp01','L01'],
     ['tiktok|paid_social|pnca_mail_trial01|mp01','T01']
   ]);
-  const ad = labels.get(['utm_source','utm_medium','utm_campaign','utm_content'].map(one).join('|')) || 'other';
+  let ad = labels.get(['utm_source','utm_medium','utm_campaign','utm_content'].map(one).join('|')) || 'other';
+  // Trial 02. The four exact UTM values opt this page into the new experience.
+  // Code order is mail, store buyback, store shopping. Never copy any URL input to LINE.
+  const m2 = new Map([
+    ['X2A', ['g5gkGW','Me70va','BvRILm']],
+    ['X2B', ['D71FuP','3si3PM','Cb3cG0']],
+    ['I2A', ['TdOmPs','3sbBLo','mAIxqE']],
+    ['I2B', ['DRmYwF','Jqvxg6','RHRKQa']],
+    ['G2M', ['OT5zPW','veU8QK','tPfrkv']],
+    ['G2T', ['wBcA4p','mAHomc','HEmtox']]
+  ]);
+  if ((ad === 'X2' || m2.has(ad)) && location.origin === 'https://pnca.co.jp' &&
+      location.pathname === '/guides/milk-mail.html' && !window['ga-disable-' + id] &&
+      navigator.globalPrivacyControl !== true && navigator.doNotTrack !== '1') {
+    const ordinary = 'https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&lp=a5apHY&liff_id=2009863602-TvfXMgIf';
+    const items = [...document.querySelectorAll('a[data-mail-button]')];
+    const opening = document.getElementById('mail-photo');
+    const anchor = opening && opening.querySelector('.consult .send');
+    const pair = opening && opening.querySelector('.visual .duo');
+    const badge = opening && opening.querySelector('.equation small');
+    const proof = document.querySelector('#case-list .case[data-g="milk"][data-n="97"]');
+    const photos = proof && proof.querySelectorAll(':scope > .pictures img');
+    let permitted = false;
+    try { permitted = localStorage.getItem('pnca-analytics-off') !== '1'; } catch {}
+    if (permitted && anchor && pair && badge && !document.getElementById('m2-shop') && proof &&
+        photos.length === 3 && proof.querySelector('.sum strong')?.textContent.trim().startsWith('9,060') &&
+        items.map(a => a.dataset.mailButton).join(',') === '01,02,03,04' &&
+        items.every(el => el.href === ordinary)) {
+      if (ad === 'X2') {
+        // A/B only. Store one shared variant letter, with no visitor ID or ad click ID.
+        const key = 'pnca-mail-02';
+        let variant = '';
+        try { variant = localStorage.getItem(key); } catch {}
+        if (variant !== 'A' && variant !== 'B') {
+          variant = Math.random() < .5 ? 'A' : 'B';
+          try { localStorage.setItem(key,variant); } catch {}
+        }
+        ad = 'X2' + variant;
+      }
+      const targets = m2.get(ad);
+      const lineURL = token => ordinary.replace('&lp=a5apHY&','&lp=' + token + '&');
+      if (ad === 'X2B') {
+        const part = document.createElement('div');
+        part.id = 'm2-case';
+        part.style.cssText = 'padding:1.25cqw 1.6cqw 1.5cqw;margin:0 1cqw;background:white;border-radius:3.6cqw;box-shadow:0 .6cqw 2cqw #44293d20;line-height:1.38;text-align:center';
+        part.innerHTML = `
+          <p style="font-size:3.65cqw;font-weight:700;color:#684146">M!LK｜2026年12月 渋谷店の店頭買取例</p>
+          <p style="font-size:6cqw;font-weight:850;line-height:1.19">97点で <strong style="font-size:9cqw;color:var(--pink)">9,060円</strong></p>
+          <p style="font-size:max(10.8px,3.5cqw);font-weight:650">生写真82枚 ＋ チェキ・トレカ12枚 ＋ アクスタ3点</p>
+          <div style="display:flex;gap:1.6cqw;justify-content:center;margin:1.1cqw auto" role="img" aria-label="この取引で成立したM!LKの商品の一部"></div>
+          <p style="font-size:max(10.7px,3.3cqw);color:#574954">写真は一部。査定額は絵柄や状態で変わります。</p>`;
+        for (const src of photos) {
+          const img = src.cloneNode(false);
+          img.loading = 'eager';
+          img.style.cssText = 'width:17cqw;height:17cqw;object-fit:contain;border-radius:1cqw';
+          part.querySelector('div').append(img);
+        }
+        pair.replaceWith(part);
+        badge.textContent = '全国宅配';
+      }
+      const area = document.createElement('div');
+      area.id = 'm2-shop';
+      area.setAttribute('role','group');
+      area.setAttribute('aria-label','M!LKトレカの店頭買取と購入のLINE案内');
+      area.style.cssText = 'border-block:1px dashed #caafa7;margin:0 auto 10px;padding:8px 0;text-align:center;color:#251d38';
+      area.innerHTML = `
+        <p style="font-size:clamp(12px,3.7cqw,15px);line-height:1.5;font-weight:700">50点未満の方・お店で探す方へ</p>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:6px 0">
+          <a data-mail-store="05" rel="noreferrer"><b>店頭で売る ↗</b><small>M!LK公式トレカ1枚から</small></a>
+          <a data-mail-store="06" rel="noreferrer"><b>お店で買う ↗</b><small>M!LKの販売例・入荷希望</small></a>
+        </div>
+        <p style="font-size:clamp(11px,3.3cqw,14px);line-height:1.5;color:#065d3d">LINEで友だち追加後にご案内。追加済みの方も利用可。</p>`;
+      const trackable = () => {
+        try { return typeof window.gtag === 'function' && !window['ga-disable-' + id] &&
+          localStorage.getItem('pnca-analytics-off') !== '1' && navigator.globalPrivacyControl !== true &&
+          navigator.doNotTrack !== '1'; } catch { return false; }
+      };
+      area.querySelectorAll('a[data-mail-store]').forEach((a,i) => {
+        a.href = lineURL(targets[i+1]);
+        a.style.cssText = 'display:grid;align-content:center;gap:2px;min-height:49px;padding:7px 1px;border-radius:11px;border:1.5px solid #12805b;color:#065d3d;background:#f3fcf7;text-decoration:none;line-height:1.38;font-size:clamp(14px,4.2cqw,17px)';
+        a.querySelector('small').style.cssText = 'font-size:clamp(10.5px,3.12cqw,13px);font-weight:550;letter-spacing:-.03em';
+        a.addEventListener('click', () => {
+          if (trackable()) window.gtag('event',i ? 'pnca_mail_06_buy' : 'pnca_mail_05_sell',
+            {send_to:id,mail_position:a.dataset.mailStore,mail_ad:ad,transport_type:'beacon'});
+        });
+      });
+      for (const a of items) a.href = lineURL(targets[0]);
+      anchor.after(area);
+      const countView = () => {
+        if (trackable()) window.gtag('event','pnca_mail_view_' + ad.toLowerCase(),{send_to:id,mail_ad:ad});
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', countView, {once:true});
+      else countView();
+    }
+  }
   // Keep the ordinary consultation link unless this is X01 and all four original buttons are intact.
   if (ad === 'X01' && location.origin === 'https://pnca.co.jp' &&
       location.pathname === '/guides/milk-mail.html' && !window['ga-disable-' + id] &&

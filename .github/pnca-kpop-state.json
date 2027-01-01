@@ -1,6 +1,8 @@
 {
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "pages": {
+    "kpop/asking-for-a-card-en.html": "e7a41116514e704d76797282d67125b91e57296e6984db4c687ef3eacae3a93a",
+    "kpop/asking-for-a-card.html": "5163843d394240031e862a4f594c6cd2b460950477569d817ec2a3e1e60e9711",
     "kpop/ateez-en.html": "3b0ea162045dee66bebd81775deaabe39dcbb26b392eab0b12e9c9b5e9f8d2af",
     "kpop/ateez.html": "7bdedd9ac9223e897265aca02ddd454dbfaeb79953783b2f7977a231ea6931f2",
     "kpop/illit-en.html": "66941f812443fdd41a7ab1ff93b4c6656e1c0094c875ba24cc8e51a5066b88f3",
@@ -23,10 +25,10 @@
   "shared": {
     "kpop/guide.css": "6d022b910855d5ea1e2b2042028349bc9613941036b26fd6f09e8e0ed48372fb",
     "kpop/guide.js": "1145b615ea496271aaa1ef56b8f92b803726c48c50a476634315fa78c013df25",
-    "kpop/index-en.html": "4643bd881ebde0cbac77225496a8c3c5853761118492538a4469c42f3509301c",
+    "kpop/index-en.html": "4619e85696dba593c6d0f7a2cb97e6576b77433b970e26bf61735d70b82be6d8",
     "kpop/index-ko.html": "cfd8e6936dc5884e10d4467e6cc6d8585198b2e2d4ea37db1c026f09a3d2ea1b",
     "kpop/index-zh-hant.html": "a0f8beb4f427a28d5b87394ca13537f67b349fc77c6e0f0dd5c83e854c68bdde",
-    "kpop/index.html": "23f4ba43b57b1c769099e74ffb312761e2723fb56cb7e2b9b6c9fa3afa44cb3a",
+    "kpop/index.html": "8bbb344e426aa582cb926e25052c4c0f90ae39b183d03d0ca16039395329f4ef",
     "kpop/shin-okubo-en.html": "c77a2dc2cfd27e080bc7f5041e9f5a5be37338c5e18347af30e6156eebeefcdb",
     "kpop/shin-okubo-ko.html": "dbfd6183965f358d136d6826d7b4b6b2218dcaa6f9248f58d5fbf4ea3a53af0d",
     "kpop/shin-okubo-zh-hant.html": "baf511741ee440cb18e4cc73e2f657d8624404f08e07dd44a97075e0890bf700",

@@ -8,7 +8,7 @@
     const a = event.target.closest && event.target.closest('a[href]');
     if (!a || a.protocol !== 'https:') return;
     let name;
-    if (a.hostname === 'liff.line.me' && a.pathname === '/2009863602-TvfXMgIf/landing') name='pnca_line_add_click';
+    if (a.hostname === 'liff.line.me' && a.pathname === '/2009863602-TvfXMgIf/landing') name=a.dataset.mailConsult==='chat'?'pnca_line_chat_click':'pnca_line_add_click';
     if (a.hostname === 'line.me' && a.pathname.startsWith('/R/ti/p/%40259wztqd')) name='pnca_line_add_click';
     if (a.hostname === 'line.me' && a.pathname.startsWith('/R/oaMessage/%40259wztqd')) name='pnca_line_chat_click';
     if (a.hostname === 'www.google.com' && a.pathname === '/maps/dir/') {

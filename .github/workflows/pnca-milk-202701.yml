@@ -86,6 +86,29 @@ jobs:
               print('Tokyo stores, guide index, map and LINE click counters. No future articles.')
               raise SystemExit
 
+          def refresh_consult(article):
+              """Upgrade the consultation box in the remaining, pre-scheduled articles."""
+              start = '<p>事前に相談する場合は、売りたいもの全体の写真1枚と、おおよその点数をトークへ。'
+              end = '<a href="milk-prices.html?via=milk-guide#mail-photo">'
+              if start in article:
+                  left = article.index(start, article.index('id="large"'))
+                  right = article.index(end, left)
+                  assert article.count(start)==1 and article[left:right].count('class="visit-line"')==2
+                  url = 'https://liff.line.me/2009863602-TvfXMgIf/landing?follow=%40259wztqd&amp;lp=a5apHY&amp;liff_id=2009863602-TvfXMgIf'
+                  instructions = ('<p>LINEの「写真相談フォームへ」またはメニューの「宅配買取」から、グループとおよその合計点数を選び、全体写真を1枚添えてください。顔・住所・応募コードは隠し、身分証や口座情報は送らないでください。</p>'
+                                  '<div class="visit-choices">')
+                  for kind, label in [('add','LINEで友だち追加'), ('chat','追加済みの方はトークへ')]:
+                      instructions += f'<a class="visit-line" data-mail-consult="{kind}" href="{url}" rel="noreferrer">{label}<span aria-hidden="true"> ↗</span></a>'
+                  article = article[:left]+instructions+article[right:]
+              article = article.replace('写真検索25柄','特徴で検索45柄').replace('25柄','45柄')
+              article = article.replace('超特急だけの方も、PNCA公式LINEで「M!LK宅配」と売りたいもの全体が分かる写真を1枚お送りください。',
+                                        'PNCA公式LINEの「写真相談フォームへ」か、メニューの「宅配買取」を開きます。グループとおよその合計点数を選び、売りたいもの全体が分かる写真を1枚添えて「写真で相談する」を押してください。超特急だけでもご相談いただけます。')
+              article = article.replace('宅配を希望する場合は、個別の発送案内が届くまで送らないでください。',
+                                        'LINEの「写真相談フォームへ」かメニューの「宅配買取」から、グループと合計点数を選び、全体写真を1枚添えてください。個別の発送案内が届くまで品物は送らないでください。')
+              assert 'M!LK宅配' not in article and '25柄' not in article and start not in article
+              assert article.count('data-mail-consult="add"')==article.count('data-mail-consult="chat"')==1
+              return article
+
           items=[]
           for part in ('BOOK_A','BOOK_B','BOOK_C'):
               items += json.loads(unpack(part))
@@ -107,6 +130,8 @@ jobs:
               assert 'rel="canonical" href="'+host+name+'"' in article and 'datetime="'+day+'"' in article
               assert article.count('src="/pnca-analytics.js?')==1 and article.count('src="/guides/milk-events.js"')==1
               assert article.count('data-message="')==3 and 'lp=nMRu9t' in article
+              if day >= '2027-01-02':
+                  article=refresh_consult(article)
               route='guides/'+name
               label='data-issued="'+day+'"'
               if label in s:

@@ -94,6 +94,40 @@ header{background:#fffaf2}.brand img{mix-blend-mode:multiply}
 .one p,.photo-steps b,.photo-steps p,.details .protect,#faq summary,.shortcuts a{text-wrap:pretty;line-break:strict}
 .one .stepicon{flex:none}.one strong{white-space:nowrap}
 @media(max-width:354px){.shortcuts a{font-size:11.5px}.photo-steps li{padding-left:33px}.photo-steps li>b{font-size:16px}#faq .cta{font-size:14px}}
+.m3-active .visual h1 strong{margin-bottom:3.1cqw}
+.m3-active .one{margin-top:1.7cqw;padding:1.8cqw 0;gap:2.3cqw;line-height:1.6}
+.m3-active .one strong{font-size:1.09em}
+.m3-active .one img{width:20cqw;aspect-ratio:1.62;object-fit:cover;border-radius:6px}
+.m3-active .one a{text-decoration:none}
+.m3-active .one p{font-size:clamp(12px,3.64cqw,16px)}
+.m3-active .send .friend{padding:10px 0 8px;font-size:clamp(12px,3.57cqw,15px)}
+.m3-active .m3-proof{background:#fff;padding:2.5cqw 2.5cqw 2cqw;border:1px solid #ecd7d4;border-radius:4.3cqw;box-shadow:0 .65cqw 2.2cqw #4c152313;line-height:1.33;text-align:center}
+.m3-proof .m3-in{display:flex;align-items:center;justify-content:space-between;gap:2cqw;color:#693f47;font-weight:700;font-size:max(11px,3.28cqw)}
+.m3-in b{background:#2b2243;border-radius:2cqw;color:white;padding:.55cqw 2cqw;font-size:max(12px,3.6cqw)}
+.m3-pics{display:flex;justify-content:center;gap:2.1cqw;margin:1.9cqw 0 1.45cqw}
+.m3-pics img{width:29.5%;height:18.5cqw;display:block;object-fit:contain;border-radius:1.45cqw;background:#f8f4f2}
+.m3-total{display:flex;align-items:center;justify-content:center;gap:1.3cqw;font-weight:800;letter-spacing:-.045em;font-size:4.15cqw;color:#282136;line-height:1.15}
+.m3-total b{font-size:6.1cqw}.m3-total strong{color:#b7154e;font-weight:900;font-size:9.1cqw;letter-spacing:-.035em}.m3-total small{font-size:4.4cqw}
+.m3-proof .m3-cap{margin-top:1.4cqw;font-size:max(11px,3.13cqw);color:#554351;letter-spacing:-.02em}
+.m3-active .equation{margin:2.1cqw 0 1cqw}.m3-active .applies{line-height:1.58}
+.m3-price{background:#fff;border:1px solid #c63b65;color:#9d1744;font:inherit;font-weight:750;cursor:pointer;border-radius:12px;width:100%;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:1.6cqw;min-height:43px;font-size:clamp(12px,3.95cqw,17px);line-height:1.3;margin:1.9cqw auto}
+.m3-price span{font-size:.88em;background:#ffe4ed;padding:4px 8px;border-radius:8px;white-space:nowrap}
+#m3-prices{position:fixed;inset:0;margin:auto;padding:0;border-radius:18px;background:#fff;color:#282136;width:min(540px,95vw);max-width:95vw;max-height:90vh;max-height:90dvh;border:0;box-shadow:0 8px 48px #22122a40;text-align:left;overscroll-behavior:contain;font-size:14px}
+#m3-prices::backdrop{background:#241a32a1}
+#m3-prices [data-head]{background:#fff8f2;position:sticky;top:0;padding:14px 12px 9px;border-bottom:1px solid #eddada;z-index:1}
+#m3-prices [data-hrow]{display:flex;gap:6px;justify-content:space-between;align-items:center}
+#m3-prices h2{font-size:clamp(15px,4vw,19px);color:#241830;margin:0;letter-spacing:-.025em;line-height:1.35;text-align:left}
+#m3-prices h2:before,#m3-prices h2:after{display:none}
+#m3-prices p{font-size:12px;line-height:1.54;margin:6px 0;color:#594456}
+#m3-prices button{cursor:pointer;border-radius:9px;font-weight:700;font-family:inherit;background:#fff;border:1px solid #decdcc;color:#33283e;padding:6px 8px;min-height:37px;font-size:13px}
+#m3-prices [data-people]{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#m3-prices button[aria-pressed=true]{background:#362643;color:white;border-color:#362643}
+#m3-prices [data-list]{padding:0 14px 12px}#m3-prices [data-list]>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eee4e0;padding:11px 0;line-height:1.45}
+#m3-prices [data-list] small{display:block;color:#76606b;font-weight:600;font-size:11px}
+#m3-prices [data-list] b{color:#b41548;font-size:17px;white-space:nowrap}
+#m3-prices [data-foot]{padding:0 14px 14px}#m3-prices [data-foot] button{width:100%;color:#006a46;background:#effbf4;border-color:#108460;min-height:44px}
+@media(max-width:350px){.m3-active .one p{font-size:11.6px}.m3-active .one img{width:17cqw}.m3-active .m3-total{gap:.95cqw}}
+@media(max-height:440px){#m3-prices [data-head]{position:static}}
 </style><script defer src="/pnca-analytics.js?v=20261228a"></script></head>
 <body id="top">
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -329,7 +363,117 @@ document.documentElement.classList.add('js');
         }
         ad = 'X2' + variant;
       }
-      const targets = m2.get(ad);
+      const targets = m2.get(ad).slice();
+      // Trial 03. Keep prior retail destinations. Use one letter without any visitor ID.
+      const trial = (() => {
+        const source = {X2A:'X3',X2B:'X3',I2A:'I3',I2P:'P3'}[ad];
+        if (!source || !(Date.now() < Date.parse('2027-01-06T00:00:00+09:00'))) return null;
+        const map = {"P3C":"IbEk6y","P3B":"KXStj3","P3A":"iKSEAK","I3C":"VqsfBL","I3B":"VR98gk","I3A":"B29uO5","X3C":"3muCGz","X3B":"wII5GD","X3A":"KBfNHF"};
+        const sale = document.querySelector('#case-list .case[data-g="milk"][data-n="77"]');
+        const pictures = sale && sale.querySelectorAll(':scope > .pictures img');
+        const tip = opening.querySelector('.consult .one');
+        const sample = document.querySelector('img[src="milk-mail-sample.jpg"]');
+        if (!tip || !sample || !sale || pictures.length !== 3 ||
+            !sale.querySelector('.sum strong')?.textContent.trim().startsWith('15,850')) return null;
+        const key = 'pnca-mail-03';
+        let arm;
+        try { arm = localStorage.getItem(key); } catch {}
+        if (!['A','B','C'].includes(arm)) {
+          const draw = Math.random();
+          arm = draw < 1/3 ? 'A' : draw < 2/3 ? 'B' : 'C';
+          try { localStorage.setItem(key,arm); } catch {}
+        }
+        const code = source + arm;
+        if (!map[code]) return null;
+        let card, price, pop;
+        if (arm !== 'A') {
+          card = document.createElement('div');
+          card.className = 'm3-proof';
+          card.innerHTML = `
+            <div class="m3-in"><b>M!LK</b>2026年12月24日　渋谷店の店頭買取例</div>
+            <div class="m3-pics" role="img" aria-label="この日にお売りいただいたM!LKのグッズの一部"></div>
+            <p class="m3-total">チェキ・トレカ <b>77枚</b>で <strong>15,850<small>円</small></strong></p>
+            <p class="m3-cap">写真は一部。査定額は絵柄・状態・在庫で変わります。</p>`;
+          for (const src of pictures) {
+            const img = src.cloneNode(false);
+            img.loading = 'eager';
+            card.querySelector('.m3-pics').append(img);
+          }
+        }
+        if (arm === 'C') {
+          // Store buyback per item, checked 2027-01-02. Text only.
+          const rows = [["山中柔太朗","LOVE ENG!NE","通常盤／白シャツ・白い花束",300],["山中柔太朗","LOVE ENG!NE","ソロ盤・左／白ジャケット・ストライプの細リボン",250],["山中柔太朗","LOVE ENG!NE","ソロ盤・中央",250],["山中柔太朗","LOVE ENG!NE","ソロ盤・右",300],["山中柔太朗","LOVE ENG!NE","トロピカル衣装・写真のポーズ／白い花柄衣装・伏し目・手前に白い羽",200],["山中柔太朗","LOVE ENG!NE","ジャケット写真衣装特典",250],["山中柔太朗","Yes! 東京","M!LK盤・通常サイズ／白ブレザー・手をポケットへ",300],["山中柔太朗","Yes! 東京","M!LK盤・小サイズ",100],["山中柔太朗","爆裂愛してる／好きすぎて滅！","通常盤",300],["吉田仁人","LOVE ENG!NE","通常盤／白い服・黄背景・黄色い羽に座る",300],["吉田仁人","LOVE ENG!NE","ソロ盤・左",200],["吉田仁人","LOVE ENG!NE","ソロ盤・中央／金ラメ衣装・目の横にピース",200],["吉田仁人","LOVE ENG!NE","ソロ盤・右／青背景・金ジャケット・親指",250],["吉田仁人","LOVE ENG!NE","トロピカル衣装・写真のポーズ／黄色い羽・花柄・片腕を伸ばす",200],["吉田仁人","LOVE ENG!NE","特典・ジャケット写真衣装",300],["吉田仁人","Yes! 東京","M!LK盤・通常サイズ／白ブレザー・胸に手",300],["吉田仁人","Yes! 東京","M!LK盤・小サイズ／白スーツ・頭上に手（小）",100],["吉田仁人","爆裂愛してる／好きすぎて滅！","通常盤／濃い金色の衣装・親指を立てる",300],["塩﨑太智","LOVE ENG!NE","通常盤／青い風船・白衣装",100],["塩﨑太智","LOVE ENG!NE","ソロ盤・左／紺ジャケット・親指",200],["塩﨑太智","LOVE ENG!NE","ソロ盤・中央／青ラメ衣装・こめかみに指",200],["塩﨑太智","LOVE ENG!NE","ソロ盤・右",250],["塩﨑太智","LOVE ENG!NE","トロピカル衣装・写真のポーズ",250],["塩﨑太智","LOVE ENG!NE","特典・ジャケット写真衣装／青紫背景・白シャツのアップ",200],["塩﨑太智","Yes! 東京","M!LK盤・通常サイズ／白ブレザー・正面・青い背景",200],["塩﨑太智","Yes! 東京","M!LK盤・小サイズ／白スーツ・あごに手（小）",100],["塩﨑太智","爆裂愛してる／好きすぎて滅！","通常盤／金色の柄衣装・額のチェーン",150],["曽野舜太","LOVE ENG!NE","通常盤／白衣装・赤い照明の後ろ",200],["曽野舜太","LOVE ENG!NE","ソロ盤・左／えんじジャケット・顔のアップ",200],["曽野舜太","LOVE ENG!NE","ソロ盤・中央",200],["曽野舜太","LOVE ENG!NE","ソロ盤・右",250],["曽野舜太","LOVE ENG!NE","トロピカル衣装・写真のポーズ／赤い羽・赤い花柄衣装",200],["曽野舜太","LOVE ENG!NE","特典・ジャケット写真衣装／赤背景・白いロゴT・拳",250],["曽野舜太","Yes! 東京","M!LK盤・通常サイズ／白ブレザー・胸に手",200],["曽野舜太","Yes! 東京","M!LK盤・小サイズ／白スーツ・親指（小サイズ）",100],["曽野舜太","爆裂愛してる／好きすぎて滅！","通常盤／金茶の衣装・額飾り・指輪",150],["佐野勇斗","LOVE ENG!NE","通常盤／ピンク背景・白T・ピンクの羽",300],["佐野勇斗","LOVE ENG!NE","ソロ盤・左／黒い衣装・指輪・親指",300],["佐野勇斗","LOVE ENG!NE","ソロ盤・中央／ピンクのラメジャケット・立ち姿",300],["佐野勇斗","LOVE ENG!NE","ソロ盤・右／オレンジ背景・緑のジャケット",300],["佐野勇斗","LOVE ENG!NE","トロピカル衣装・写真のポーズ／ピンクの羽・片腕を伸ばす",250],["佐野勇斗","LOVE ENG!NE","ジャケット写真衣装特典",200],["佐野勇斗","Yes! 東京","M!LK盤・通常サイズ／白ブレザー・金のネクタイ",300],["佐野勇斗","Yes! 東京","M!LK盤・小サイズ／白スーツ・目の横でピース（小）",100],["佐野勇斗","爆裂愛してる／好きすぎて滅！","通常盤",150]];
+          const people = [...new Set(rows.map(row => row[0]))];
+          price = document.createElement('button');
+          price.className = 'm3-price';
+          price.type = 'button';
+          price.setAttribute('aria-haspopup','dialog');
+          price.setAttribute('aria-controls','m3-prices');
+          price.innerHTML = 'M!LK トレカ店頭買取表 <span>45柄を見る ›</span>';
+          pop = document.createElement('dialog');
+          pop.id = 'm3-prices';
+          pop.setAttribute('aria-labelledby','m3-price-title');
+          pop.innerHTML = `
+            <div data-head>
+              <div data-hrow><h2 id="m3-price-title">M!LK トレカ店頭買取表</h2><button type="button" data-close>閉じる</button></div>
+              <p>渋谷・新大久保での美品1枚の目安（2027年1月2日時点）。状態・在庫により変動します。宅配は個別に査定します。</p>
+              <div data-people role="group" aria-label="メンバーを選択"></div>
+            </div>
+            <div data-list aria-live="polite"></div>
+            <div data-foot><button type="button">閉じて写真相談へ ↓</button></div>`;
+          const list = pop.querySelector('[data-list]');
+          function show(name) {
+            pop.querySelectorAll('[data-people] button').forEach(b => b.setAttribute('aria-pressed',String(b.textContent === name)));
+            const frag = document.createDocumentFragment();
+            rows.filter(r => r[0] === name).forEach(([,series,design,amount]) => {
+              const line = document.createElement('div');
+              const text = document.createElement('span');
+              const sub = document.createElement('small');
+              const value = document.createElement('b');
+              sub.textContent = series;
+              text.append(sub,design);
+              value.textContent = amount + '円';
+              line.append(text,value);
+              frag.append(line);
+            });
+            list.replaceChildren(frag);
+            pop.scrollTop = 0;
+          }
+          for (const name of people) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = name;
+            b.addEventListener('click', () => show(name));
+            pop.querySelector('[data-people]').append(b);
+          }
+          const native = typeof pop.showModal === 'function';
+          const close = () => {
+            if (native) pop.close();
+            else { pop.hidden = true; pop.removeAttribute('open'); }
+            price.focus({preventScroll:true});
+          };
+          if (!native) { pop.hidden = true; pop.style.zIndex = '999'; pop.setAttribute('role','dialog'); }
+          pop.querySelector('[data-close]').addEventListener('click',close);
+          pop.querySelector('[data-foot] button').addEventListener('click',() => {
+            close();
+            anchor.scrollIntoView({block:'center'});
+            items[0].focus({preventScroll:true});
+          });
+          price.addEventListener('click',() => {
+            if (!list.childElementCount) show(people[0]);
+            if (native) pop.showModal();
+            else { pop.hidden = false; pop.setAttribute('open',''); }
+            pop.scrollTop = 0;
+          });
+        }
+        opening.classList.add('m3-active');
+        if (card) { pair.replaceWith(card); badge.textContent = '全国宅配'; }
+        if (price) { card.after(price); document.body.append(pop); }
+        tip.innerHTML = `<a href="#step1"><img src="milk-mail-sample.jpg" alt="まとめて撮る写真の見本を大きく見る"></a>
+          <p><strong>写真はあとでOK。売るかは目安を見てから。</strong><br>LINEの「写真相談フォームへ」から<br>点数と写真1枚を送ると、買取の目安が届きます。</p>`;
+        return {code,token:map[code],price};
+      })();
+      if (trial) { ad = trial.code; targets[0] = trial.token; }
       const lineURL = token => ordinary.replace('&lp=a5apHY&','&lp=' + token + '&');
       if (ad === 'X2B') {
         const part = document.createElement('div');
@@ -377,6 +521,22 @@ document.documentElement.classList.add('js');
         });
       });
       for (const a of items) a.href = lineURL(targets[0]);
+      if (trial) {
+        // One unique CTA event per page load. No names, link values or member choices.
+        const once = action => {
+          let done = false;
+          return () => {
+            if (!done && trackable()) {
+              done = true;
+              window.gtag('event','pnca_mail_' + action + '_' + trial.code.toLowerCase(),
+                {send_to:id,mail_ad:trial.code,transport_type:'beacon'});
+            }
+          };
+        };
+        const go = once('go');
+        items.forEach(a => a.addEventListener('click',go));
+        if (trial.price) trial.price.addEventListener('click',once('price'));
+      }
       anchor.after(area);
       const countView = () => {
         if (trackable()) window.gtag('event','pnca_mail_view_' + ad.toLowerCase(),{send_to:id,mail_ad:ad});
